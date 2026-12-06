@@ -1,4 +1,7 @@
 package io.github.darkmun.shogivision.android.ui.scanner
 
-class BoardScannerUiState {
-}
+import android.net.Uri
+
+data class BoardScannerUiState(
+    val selectedImage: Uri? = null
+)
