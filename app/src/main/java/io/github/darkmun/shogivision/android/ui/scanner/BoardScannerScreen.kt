@@ -38,7 +38,9 @@ private fun BoardScannerScreen(
         ) {
             Button(
                 onClick = {},
-                modifier = Modifier.align(Alignment.BottomCenter)
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .padding(bottom = 10.dp)
             ) {
                 Text(
                     text = stringResource(R.string.select_image_button),
