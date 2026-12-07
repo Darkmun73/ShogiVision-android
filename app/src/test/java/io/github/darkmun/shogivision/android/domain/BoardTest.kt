@@ -1,0 +1,110 @@
+package io.github.darkmun.shogivision.android.domain
+
+import org.junit.Assert.*
+import org.junit.Test
+
+class BoardTest {
+    @Test
+    fun createBoard_nonPositiveFilesCount_throwsIllegalArgumentException() {
+        assertThrows(IllegalArgumentException::class.java) {
+            Board(-1, 9)
+        }
+        assertThrows(IllegalArgumentException::class.java) {
+            Board(0, 9)
+        }
+    }
+
+    @Test
+    fun createBoard_nonPositiveRanksCount_throwsIllegalArgumentException() {
+        assertThrows(IllegalArgumentException::class.java) {
+            Board(9, -1)
+        }
+        assertThrows(IllegalArgumentException::class.java) {
+            Board(9, 0)
+        }
+    }
+
+    @Test
+    fun getPiece_coordinatesAreOutOfBoardBounds_throwsIllegalArgumentException() {
+        val board = Board(9, 9)
+
+        assertThrows(IllegalArgumentException::class.java) {
+            board.getPiece(-1, 5)
+        }
+        assertThrows(IllegalArgumentException::class.java) {
+            board.getPiece(5, -1)
+        }
+        assertThrows(IllegalArgumentException::class.java) {
+            board.getPiece(10, 5)
+        }
+        assertThrows(IllegalArgumentException::class.java) {
+            board.getPiece(5, 10)
+        }
+    }
+
+    @Test
+    fun getPiece_thereIsNoPiece_returnsNull() {
+        val board = Board(9, 9)
+
+        val piece = board.getPiece(5, 5)
+
+        assertNull(piece)
+    }
+
+    @Test
+    fun setPiece_coordinatesAreOutOfBoardBounds_throwsIllegalArgumentException() {
+        val board = Board(9, 9)
+        val piece = Piece(PieceType.PAWN, Side.SENTE)
+
+        assertThrows(IllegalArgumentException::class.java) {
+            board.setPiece(-1, 5, piece)
+        }
+        assertThrows(IllegalArgumentException::class.java) {
+            board.setPiece(5, -1, piece)
+        }
+        assertThrows(IllegalArgumentException::class.java) {
+            board.setPiece(10, 5, piece)
+        }
+        assertThrows(IllegalArgumentException::class.java) {
+            board.setPiece(5, 10, piece)
+        }
+    }
+
+    @Test
+    fun setAndGetPiece_atValidCoordinates_returnsSamePiece() {
+        val board = Board(9, 9)
+        val newPiece = Piece(PieceType.PAWN, Side.SENTE)
+
+        board.setPiece(5, 5, newPiece)
+        val gottenPiece = board.getPiece(5, 5)
+
+        assertEquals(newPiece, gottenPiece)
+    }
+
+    @Test
+    fun setAndGetPiece_atBoardCorners_returnsSamePiece() {
+        val board = Board(3, 2)
+        val firstCornerPiece = Piece(PieceType.PAWN, Side.SENTE)
+        val lastCornerPiece = Piece(PieceType.KNIGHT, Side.GOTE)
+
+        board.setPiece(1, 1, firstCornerPiece)
+        board.setPiece(board.filesCount, board.ranksCount, lastCornerPiece)
+        val gottenFirstCornerPiece = board.getPiece(1, 1)
+        val gottenLastCornerPiece = board.getPiece(board.filesCount, board.ranksCount)
+
+        assertEquals(firstCornerPiece, gottenFirstCornerPiece)
+        assertEquals(lastCornerPiece, gottenLastCornerPiece)
+    }
+
+    @Test
+    fun setPiece_cellAlreadyContainsPiece_replacesPiece() {
+        val board = Board(9, 9)
+        val originalPiece = Piece(PieceType.PAWN, Side.SENTE)
+        val replacementPiece = Piece(PieceType.LANCE, Side.GOTE)
+
+        board.setPiece(5, 5, originalPiece)
+        board.setPiece(5, 5, replacementPiece)
+
+        assertEquals(replacementPiece, board.getPiece(5, 5))
+    }
+}
