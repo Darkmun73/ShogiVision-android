@@ -56,5 +56,6 @@ dependencies {
 
     implementation(libs.coil3.compose)
 
+    implementation(libs.litert)
     implementation(libs.opencv)
 }
