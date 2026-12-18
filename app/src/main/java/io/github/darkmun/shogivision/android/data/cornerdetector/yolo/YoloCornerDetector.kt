@@ -1,6 +1,6 @@
 package io.github.darkmun.shogivision.android.data.cornerdetector.yolo
 
-import io.github.darkmun.shogivision.android.data.cornerdetector.CornerDetector
+import io.github.darkmun.shogivision.android.data.cornerdetector.BoardCornerDetector
 import io.github.darkmun.shogivision.android.data.model.QuadrilateralCorners
 import io.github.darkmun.shogivision.android.data.opencv.ReadMode
 import io.github.darkmun.shogivision.android.data.opencv.decodeImage
@@ -12,7 +12,7 @@ import org.opencv.core.Point
 /** YOLOv8 segmentation based board corner detector. The model path is a filesystem path. */
 class YoloCornerDetector(
     private val yoloSingleSegmenter: YoloV8LiteRtSingleSeg
-) : CornerDetector {
+) : BoardCornerDetector {
     private val counterProcessor = ContourProcessor()
 
     @Synchronized
