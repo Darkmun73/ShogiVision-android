@@ -1,5 +1,7 @@
-package io.github.darkmun.shogivision.android.data.opencv
+package io.github.darkmun.shogivision.android.data
 
+import io.github.darkmun.shogivision.android.data.opencv.toMat
+import io.github.darkmun.shogivision.android.data.opencv.use
 import org.opencv.core.Mat
 import org.opencv.imgcodecs.Imgcodecs
 

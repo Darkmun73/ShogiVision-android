@@ -9,7 +9,11 @@ import com.google.ai.edge.litert.CompiledModel
 import io.github.darkmun.shogivision.android.data.FileNames
 import io.github.darkmun.shogivision.android.data.model.QuadrilateralCorners
 import io.github.darkmun.shogivision.android.data.model.Point2D
+import io.github.darkmun.shogivision.android.data.ReadMode
+import io.github.darkmun.shogivision.android.data.decodeImage
+import io.github.darkmun.shogivision.android.data.opencv.use
 import io.github.darkmun.shogivision.android.data.readBytes
+import io.github.darkmun.shogivision.android.domain.model.RawRgbImage
 import org.junit.After
 import org.junit.Assert
 import org.junit.Before
@@ -17,6 +21,9 @@ import org.junit.BeforeClass
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.opencv.android.OpenCVLoader
+import org.opencv.core.Mat
+import org.opencv.imgcodecs.Imgcodecs
+import org.opencv.imgproc.Imgproc
 import kotlin.math.abs
 import kotlin.math.hypot
 import kotlin.math.sqrt
@@ -45,7 +52,9 @@ class YoloCornerDetectorTest {
 
     @Test
     fun getCorners_boardOnImage_errorLessThan2Percent() {
-        val imageByteArray = testAssetManager.readBytes(FileNames.SHOGIBOARD)
+        val rawRgbImage = testAssetManager
+            .readBytes(FileNames.SHOGIBOARD)
+            .toRawRgbImage()
         val expectedCorners = QuadrilateralCorners(
             topLeftCorner = Point2D(332, 493),
             topRightCorner = Point2D(1471, 472),
@@ -53,7 +62,7 @@ class YoloCornerDetectorTest {
             bottomLeftCorner = Point2D(46, 1917)
         )
 
-        val resultCorners = cornerDetector.getCorners(imageByteArray)
+        val resultCorners = cornerDetector.getCorners(rawRgbImage)
 
         Assert.assertNotNull("Corner was not found on image", resultCorners)
         val error = calculateNormalizedError(resultCorners!!, expectedCorners)
@@ -62,7 +71,9 @@ class YoloCornerDetectorTest {
 
     @Test
     fun getCorners_boardPartOnImage_errorLessThan2Percent() {
-        val imageByteArray = testAssetManager.readBytes(FileNames.SHOGIBOARD_PART)
+        val rawRgbImage = testAssetManager
+            .readBytes(FileNames.SHOGIBOARD_PART)
+            .toRawRgbImage()
         val expectedCorners = QuadrilateralCorners(
             topLeftCorner = Point2D(304, 0),
             topRightCorner = Point2D(2088 , 0),
@@ -70,7 +81,7 @@ class YoloCornerDetectorTest {
             bottomLeftCorner = Point2D(232, 1026)
         )
 
-        val resultCorners = cornerDetector.getCorners(imageByteArray)
+        val resultCorners = cornerDetector.getCorners(rawRgbImage)
 
         Assert.assertNotNull("Corner was not found on image", resultCorners)
         val error = calculateNormalizedError(resultCorners!!, expectedCorners)
@@ -79,16 +90,20 @@ class YoloCornerDetectorTest {
 
     @Test
     fun getCorners_noBoardOnImage_returnsNull() {
-        val imageByteArray = testAssetManager.readBytes(FileNames.NOBOARD)
+        val rawRgbImage = testAssetManager
+            .readBytes(FileNames.NOBOARD)
+            .toRawRgbImage()
 
-        val resultCorners = cornerDetector.getCorners(imageByteArray)
+        val resultCorners = cornerDetector.getCorners(rawRgbImage)
 
         Assert.assertNull(resultCorners)
     }
 
     @Test
     fun getCorners_lowResolutionBoardOnImage_errorLessThan2Percent() {
-        val imageByteArray = testAssetManager.readBytes(FileNames.SHOGIBOARD_LOW_RESOLUTION)
+        val rawRgbImage = testAssetManager
+            .readBytes(FileNames.SHOGIBOARD_LOW_RESOLUTION)
+            .toRawRgbImage()
         val expectedCorners = QuadrilateralCorners(
             topLeftCorner = Point2D(66, 99),
             topRightCorner = Point2D(294 , 95),
@@ -96,7 +111,7 @@ class YoloCornerDetectorTest {
             bottomLeftCorner = Point2D(9, 384)
         )
 
-        val resultCorners = cornerDetector.getCorners(imageByteArray)
+        val resultCorners = cornerDetector.getCorners(rawRgbImage)
 
         Assert.assertNotNull("Corner was not found on image", resultCorners)
         val error = calculateNormalizedError(resultCorners!!, expectedCorners)
@@ -140,6 +155,22 @@ class YoloCornerDetectorTest {
         val normalizedError = meanDistance / scale
         return normalizedError.coerceIn(0.0, 1.0)
     }
+
+    private fun ByteArray.toRawRgbImage(): RawRgbImage =
+        decodeImage(this, ReadMode.Color).use { bgr ->
+            Mat().use { rgb ->
+                Imgproc.cvtColor(bgr, rgb, Imgproc.COLOR_BGR2RGB)
+
+                val size = rgb.rows() * rgb.cols() * 3
+                val pixels = ByteArray(size)
+                rgb.get(0, 0, pixels)
+                RawRgbImage(
+                    pixels,
+                    width = rgb.cols(),
+                    height = rgb.rows()
+                )
+            }
+        }
 
     companion object {
         @JvmStatic

@@ -7,8 +7,8 @@ import androidx.test.platform.app.InstrumentationRegistry
 import com.google.ai.edge.litert.Accelerator
 import com.google.ai.edge.litert.CompiledModel
 import io.github.darkmun.shogivision.android.data.FileNames
-import io.github.darkmun.shogivision.android.data.opencv.ReadMode
-import io.github.darkmun.shogivision.android.data.opencv.decodeImage
+import io.github.darkmun.shogivision.android.data.ReadMode
+import io.github.darkmun.shogivision.android.data.decodeImage
 import io.github.darkmun.shogivision.android.data.opencv.use
 import io.github.darkmun.shogivision.android.data.readBytes
 import org.junit.After

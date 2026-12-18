@@ -2,10 +2,10 @@ package io.github.darkmun.shogivision.android.data.cornerdetector.yolo
 
 import io.github.darkmun.shogivision.android.data.cornerdetector.BoardCornerDetector
 import io.github.darkmun.shogivision.android.data.model.QuadrilateralCorners
-import io.github.darkmun.shogivision.android.data.opencv.ReadMode
-import io.github.darkmun.shogivision.android.data.opencv.decodeImage
+import io.github.darkmun.shogivision.android.data.opencv.toMat
 import io.github.darkmun.shogivision.android.data.opencv.toPoint2DInt
 import io.github.darkmun.shogivision.android.data.opencv.use
+import io.github.darkmun.shogivision.android.domain.model.RawRgbImage
 import org.opencv.core.Mat
 import org.opencv.core.Point
 
@@ -16,14 +16,13 @@ class YoloCornerDetector(
     private val counterProcessor = ContourProcessor()
 
     @Synchronized
-    override fun getCorners(image: ByteArray): QuadrilateralCorners? {
-        require(image.isNotEmpty()) { "Image is empty" }
-        return decodeImage(image, ReadMode.Color).use { source ->
-            require(!source.empty()) { "Could not decode image" }
-            val mask = yoloSingleSegmenter.segment(source)
+    override fun getCorners(image: RawRgbImage): QuadrilateralCorners? {
+        val corners = image.toMat().use { imageMat ->
+            val mask = yoloSingleSegmenter.segment(imageMat)
                 ?: return null
             mask.use { getCornersFromMask(mask) }
         }
+        return corners
     }
 
     private fun getCornersFromMask(mask: Mat): QuadrilateralCorners? {
