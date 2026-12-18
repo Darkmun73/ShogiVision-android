@@ -1,4 +1,4 @@
-package io.github.darkmun.shogivision.android.domain
+package io.github.darkmun.shogivision.android.domain.model
 
 import org.junit.Assert.*
 import org.junit.Test

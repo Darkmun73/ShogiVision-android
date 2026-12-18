@@ -1,4 +1,4 @@
-package io.github.darkmun.shogivision.android.domain
+package io.github.darkmun.shogivision.android.domain.model
 
 class Board(
     val filesCount: Int,
