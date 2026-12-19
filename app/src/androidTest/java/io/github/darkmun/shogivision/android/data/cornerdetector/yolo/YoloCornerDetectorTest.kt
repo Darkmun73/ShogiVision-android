@@ -9,8 +9,8 @@ import com.google.ai.edge.litert.CompiledModel
 import io.github.darkmun.shogivision.android.data.FileNames
 import io.github.darkmun.shogivision.android.data.model.QuadrilateralCorners
 import io.github.darkmun.shogivision.android.data.model.Point2D
-import io.github.darkmun.shogivision.android.data.ReadMode
-import io.github.darkmun.shogivision.android.data.decodeImage
+import io.github.darkmun.shogivision.android.data.opencv.ReadMode
+import io.github.darkmun.shogivision.android.data.opencv.decodeImage
 import io.github.darkmun.shogivision.android.data.opencv.use
 import io.github.darkmun.shogivision.android.data.readBytes
 import io.github.darkmun.shogivision.android.domain.model.RawRgbImage
@@ -22,7 +22,6 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.opencv.android.OpenCVLoader
 import org.opencv.core.Mat
-import org.opencv.imgcodecs.Imgcodecs
 import org.opencv.imgproc.Imgproc
 import kotlin.math.abs
 import kotlin.math.hypot
