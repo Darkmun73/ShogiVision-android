@@ -1,6 +1,6 @@
 package io.github.darkmun.shogivision.android.domain.model
 
-enum class Side {
-    SENTE,
-    GOTE
+enum class Direction {
+    UP,
+    DOWN
 }

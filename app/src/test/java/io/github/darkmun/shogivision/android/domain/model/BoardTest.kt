@@ -54,7 +54,7 @@ class BoardTest {
     @Test
     fun setPiece_coordinatesAreOutOfBoardBounds_throwsIllegalArgumentException() {
         val board = Board(9, 9)
-        val piece = Piece(PieceType.PAWN, Side.SENTE)
+        val piece = Piece(PieceType.PAWN, Direction.UP)
 
         assertThrows(IllegalArgumentException::class.java) {
             board.setPiece(-1, 5, piece)
@@ -73,7 +73,7 @@ class BoardTest {
     @Test
     fun setAndGetPiece_atValidCoordinates_returnsSamePiece() {
         val board = Board(9, 9)
-        val newPiece = Piece(PieceType.PAWN, Side.SENTE)
+        val newPiece = Piece(PieceType.PAWN, Direction.UP)
 
         board.setPiece(5, 5, newPiece)
         val gottenPiece = board.getPiece(5, 5)
@@ -84,8 +84,8 @@ class BoardTest {
     @Test
     fun setAndGetPiece_atBoardCorners_returnsSamePiece() {
         val board = Board(3, 2)
-        val firstCornerPiece = Piece(PieceType.PAWN, Side.SENTE)
-        val lastCornerPiece = Piece(PieceType.KNIGHT, Side.GOTE)
+        val firstCornerPiece = Piece(PieceType.PAWN, Direction.UP)
+        val lastCornerPiece = Piece(PieceType.KNIGHT, Direction.DOWN)
 
         board.setPiece(1, 1, firstCornerPiece)
         board.setPiece(board.filesCount, board.ranksCount, lastCornerPiece)
@@ -99,8 +99,8 @@ class BoardTest {
     @Test
     fun setPiece_cellAlreadyContainsPiece_replacesPiece() {
         val board = Board(9, 9)
-        val originalPiece = Piece(PieceType.PAWN, Side.SENTE)
-        val replacementPiece = Piece(PieceType.LANCE, Side.GOTE)
+        val originalPiece = Piece(PieceType.PAWN, Direction.UP)
+        val replacementPiece = Piece(PieceType.LANCE, Direction.DOWN)
 
         board.setPiece(5, 5, originalPiece)
         board.setPiece(5, 5, replacementPiece)
