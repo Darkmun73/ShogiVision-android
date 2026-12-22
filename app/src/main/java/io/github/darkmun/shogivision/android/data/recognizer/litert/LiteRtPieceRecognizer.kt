@@ -47,11 +47,18 @@ class LiteRtPieceRecognizer(
         BOARD_GRID_HEIGHT
     )
 
+    private val outputProcessor = LiteRtPieceClassifierOutputProcessor(
+        BOARD_GRID_WIDTH,
+        BOARD_GRID_HEIGHT,
+        PIECE_TYPES,
+        PIECE_DIRECTIONS
+    )
+
     override fun recognizeBoard(boardImage: RawRgbImage): List<PositionedPiece> {
         val prepared = boardPreprocessor.prepareInput(boardImage)
         val [pieceTypeOutput, pieceDirectionOutput] = sortOutput(runInference(prepared))
 
-        return processPiecesFromOutputs(pieceTypeOutput, pieceDirectionOutput)
+        return outputProcessor.processPiecesFromOutputs(pieceTypeOutput, pieceDirectionOutput)
     }
 
 
@@ -67,54 +74,6 @@ class LiteRtPieceRecognizer(
         } else {
             outputPair.second to outputPair.first
         }
-
-    private fun processPiecesFromOutputs(
-        pieceTypeOutput: FloatArray,
-        pieceDirectionOutput: FloatArray
-    ): List<PositionedPiece> {
-        val pieces = mutableListOf<PositionedPiece>()
-        for (rank in 0 until BOARD_GRID_HEIGHT) {
-            for (file in 0 until BOARD_GRID_WIDTH) {
-                val squareStartPieceTypeIndex = rank * file * PIECE_TYPES
-                val bestPieceTypeIndex = findBestClassIndex(
-                    squareStartPieceTypeIndex,
-                    pieceTypeOutput,
-                    PIECE_TYPES
-                )
-                // TODO: maybe it's better keep recognizedPieceType
-                //  even if recognizedPieceDirection is null
-                val recognizedPieceType =
-                    PieceOutputInfoMapper.pieceTypeMap[bestPieceTypeIndex] ?: continue
-
-                val squareStartPieceDirectionIndex = rank * file * PIECE_DIRECTIONS
-                val bestPieceDirectionIndex = findBestClassIndex(
-                    squareStartPieceDirectionIndex,
-                    pieceDirectionOutput,
-                    PIECE_DIRECTIONS
-                )
-                val recognizedPieceDirection =
-                    PieceOutputInfoMapper.pieceDirectionMap[bestPieceDirectionIndex] ?: continue
-
-                val recognizedPiece = Piece(recognizedPieceType, recognizedPieceDirection)
-                val positionedRecognizedPiece = PositionedPiece(recognizedPiece, file, rank)
-                pieces.add(positionedRecognizedPiece)
-            }
-        }
-        return pieces
-    }
-
-    private fun findBestClassIndex(squareStartIndex: Int, output: FloatArray, classesNum: Int): Int {
-        var indexArgMax = 0
-        var maxProbability = output[squareStartIndex]
-        for (index in 1 until classesNum) {
-            val outputIndex = squareStartIndex + index
-            if (output[outputIndex] > maxProbability) {
-                maxProbability = output[outputIndex]
-                indexArgMax = outputIndex
-            }
-        }
-        return indexArgMax
-    }
 
     override fun close() {
         inputs.forEach(TensorBuffer::close)
