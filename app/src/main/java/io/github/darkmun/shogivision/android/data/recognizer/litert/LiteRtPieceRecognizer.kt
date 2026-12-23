@@ -54,7 +54,7 @@ class LiteRtPieceRecognizer(
         PIECE_DIRECTIONS
     )
 
-    override fun recognizeBoard(boardImage: RawRgbImage): List<PositionedPiece> {
+    override fun recognizeBoard(boardImage: RawRgbImage): List<List<Piece?>> {
         val prepared = boardPreprocessor.prepareInput(boardImage)
         val [pieceTypeOutput, pieceDirectionOutput] = sortOutput(runInference(prepared))
 

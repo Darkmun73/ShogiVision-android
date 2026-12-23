@@ -1,6 +1,5 @@
 package io.github.darkmun.shogivision.android.data.recognizer.litert
 
-import io.github.darkmun.shogivision.android.data.recognizer.PositionedPiece
 import io.github.darkmun.shogivision.android.domain.model.Piece
 
 class LiteRtPieceClassifierOutputProcessor(
@@ -13,37 +12,31 @@ class LiteRtPieceClassifierOutputProcessor(
     fun processPiecesFromOutputs(
         pieceTypeOutput: FloatArray,
         pieceDirectionOutput: FloatArray
-    ): List<PositionedPiece> {
-        val pieces = mutableListOf<PositionedPiece>()
-        for (rank in 0 until boardGridHeight) {
-            for (file in 0 until boardGridWidth) {
-                val squareStartPieceTypeIndex = (rank * boardGridWidth + file) * pieceTypeClasses
+    ): List<List<Piece?>> =
+        List(boardGridHeight) { row ->
+            List(boardGridWidth) { column ->
+                val squareIndex = row * boardGridWidth + column
+                val squareStartPieceTypeIndex = squareIndex * pieceTypeClasses
                 val bestPieceTypeIndex = findBestClassIndex(
                     squareStartPieceTypeIndex,
                     pieceTypeOutput,
                     pieceTypeClasses
                 )
-                // TODO: maybe it's better keep recognizedPieceType
-                //  even if recognizedPieceDirection is null
-                val recognizedPieceType =
-                    PieceOutputInfoMapper.pieceTypeMap[bestPieceTypeIndex] ?: continue
+                val recognizedPieceType = PieceOutputInfoMapper.pieceTypeMap[bestPieceTypeIndex]
+                    ?: return@List null
 
-                val squareStartPieceDirectionIndex = (rank * boardGridWidth + file) * pieceDirectionClasses
+                val squareStartPieceDirectionIndex = squareIndex * pieceDirectionClasses
                 val bestPieceDirectionIndex = findBestClassIndex(
                     squareStartPieceDirectionIndex,
                     pieceDirectionOutput,
                     pieceDirectionClasses
                 )
-                val recognizedPieceDirection =
-                    PieceOutputInfoMapper.pieceDirectionMap[bestPieceDirectionIndex] ?: continue
+                val recognizedPieceDirection = PieceOutputInfoMapper.pieceDirectionMap[bestPieceDirectionIndex]
+                    ?: return@List null
 
-                val recognizedPiece = Piece(recognizedPieceType, recognizedPieceDirection)
-                val positionedRecognizedPiece = PositionedPiece(recognizedPiece, file, rank)
-                pieces.add(positionedRecognizedPiece)
+                Piece(recognizedPieceType, recognizedPieceDirection)
             }
         }
-        return pieces
-    }
 
     private fun findBestClassIndex(squareStartIndex: Int, output: FloatArray, classesNum: Int): Int {
         var indexArgMax = squareStartIndex

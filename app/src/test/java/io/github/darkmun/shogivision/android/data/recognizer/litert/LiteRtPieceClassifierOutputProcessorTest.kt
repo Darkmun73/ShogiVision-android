@@ -1,6 +1,5 @@
 package io.github.darkmun.shogivision.android.data.recognizer.litert
 
-import io.github.darkmun.shogivision.android.data.recognizer.PositionedPiece
 import io.github.darkmun.shogivision.android.domain.model.Piece
 import org.junit.Assert
 import org.junit.Test
@@ -21,17 +20,18 @@ class LiteRtPieceClassifierOutputProcessorTest {
         val pieceDirectionOutput = FloatArray(3).apply {
             this[1] = 0.9f
         }
-        val expectedPiece = PositionedPiece(
-            Piece(
-                PieceOutputInfoMapper.pieceTypeMap[1]!!,
-                PieceOutputInfoMapper.pieceDirectionMap[1]!!
-            ),
-            file = 0, rank = 0
+        val expectedPieces = listOf(
+            listOf(
+                Piece(
+                    PieceOutputInfoMapper.pieceTypeMap[1]!!,
+                    PieceOutputInfoMapper.pieceDirectionMap[1]!!
+                )
+            )
         )
 
         val result = processor.processPiecesFromOutputs(pieceTypeOutput, pieceDirectionOutput)
 
-        Assert.assertEquals(listOf(expectedPiece), result)
+        Assert.assertEquals(expectedPieces, result)
     }
 
     @Test
@@ -47,7 +47,7 @@ class LiteRtPieceClassifierOutputProcessorTest {
             this[nullPieceTypeIndex] = 1f
         }
         val pieceDirectionOutput = FloatArray(3)
-        val expectedPieces = emptyList<PositionedPiece>()
+        val expectedPieces = listOf(listOf(null))
 
         val result = processor.processPiecesFromOutputs(pieceTypeOutput, pieceDirectionOutput)
 
@@ -67,7 +67,7 @@ class LiteRtPieceClassifierOutputProcessorTest {
         val pieceDirectionOutput = FloatArray(3).apply {
             this[nullPieceDirectionIndex] = 1f
         }
-        val expectedPieces = emptyList<PositionedPiece>()
+        val expectedPieces = listOf(listOf(null))
 
         val result = processor.processPiecesFromOutputs(pieceTypeOutput, pieceDirectionOutput)
 
@@ -95,21 +95,13 @@ class LiteRtPieceClassifierOutputProcessorTest {
             this[3 * 3 + 1] = 1f
         }
         val expectedPieces = listOf(
-            PositionedPiece(
+            listOf(
                 Piece(PieceOutputInfoMapper.pieceTypeMap[0]!!, PieceOutputInfoMapper.pieceDirectionMap[0]!!),
-                file = 0, rank = 0
+                Piece(PieceOutputInfoMapper.pieceTypeMap[1]!!, PieceOutputInfoMapper.pieceDirectionMap[1]!!)
             ),
-            PositionedPiece(
-                Piece(PieceOutputInfoMapper.pieceTypeMap[1]!!, PieceOutputInfoMapper.pieceDirectionMap[1]!!),
-                file = 1, rank = 0
-            ),
-            PositionedPiece(
+            listOf(
                 Piece(PieceOutputInfoMapper.pieceTypeMap[2]!!, PieceOutputInfoMapper.pieceDirectionMap[0]!!),
-                file = 0, rank = 1
-            ),
-            PositionedPiece(
-                Piece(PieceOutputInfoMapper.pieceTypeMap[3]!!, PieceOutputInfoMapper.pieceDirectionMap[1]!!),
-                file = 1, rank = 1
+                Piece(PieceOutputInfoMapper.pieceTypeMap[3]!!, PieceOutputInfoMapper.pieceDirectionMap[1]!!)
             )
         )
 
@@ -119,7 +111,7 @@ class LiteRtPieceClassifierOutputProcessorTest {
     }
 
     @Test
-    fun processPiecesFromOutputs_recognizesNullPieceTypeInSquare_skipsOnlyThatSquare() {
+    fun processPiecesFromOutputs_recognizesNullPieceTypeInSquare_returnNullOnThisSquare() {
         val processor = LiteRtPieceClassifierOutputProcessor(
             boardGridWidth = 2,
             boardGridHeight = 2,
@@ -139,17 +131,13 @@ class LiteRtPieceClassifierOutputProcessorTest {
             this[3 * 3 + 1] = 1f
         }
         val expectedPieces = listOf(
-            PositionedPiece(
+            listOf(
                 Piece(PieceOutputInfoMapper.pieceTypeMap[0]!!, PieceOutputInfoMapper.pieceDirectionMap[0]!!),
-                file = 0, rank = 0
+                Piece(PieceOutputInfoMapper.pieceTypeMap[1]!!, PieceOutputInfoMapper.pieceDirectionMap[1]!!)
             ),
-            PositionedPiece(
-                Piece(PieceOutputInfoMapper.pieceTypeMap[1]!!, PieceOutputInfoMapper.pieceDirectionMap[1]!!),
-                file = 1, rank = 0
-            ),
-            PositionedPiece(
+            listOf(
                 Piece(PieceOutputInfoMapper.pieceTypeMap[2]!!, PieceOutputInfoMapper.pieceDirectionMap[0]!!),
-                file = 0, rank = 1
+                null
             )
         )
 
