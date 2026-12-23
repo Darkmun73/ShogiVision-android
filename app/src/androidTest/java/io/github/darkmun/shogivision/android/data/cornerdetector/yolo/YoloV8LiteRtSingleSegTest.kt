@@ -30,7 +30,7 @@ class YoloV8LiteRtSingleSegTest {
     @Before
     fun setUp() {
         val assetManager = ApplicationProvider.getApplicationContext<Context>().assets
-        compiledModel = CompiledModel.create(assetManager, FileNames.MODEL, CompiledModel.Options(Accelerator.CPU))
+        compiledModel = CompiledModel.create(assetManager, FileNames.BOARD_SEGMENTER_MODEL, CompiledModel.Options(Accelerator.CPU))
         segmenter = YoloV8LiteRtSingleSeg(compiledModel)
     }
 

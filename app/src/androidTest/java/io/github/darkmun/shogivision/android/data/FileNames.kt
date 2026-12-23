@@ -1,7 +1,7 @@
 package io.github.darkmun.shogivision.android.data
 
 object FileNames {
-    const val MODEL = "board_segmenter.tflite"
+    const val BOARD_SEGMENTER_MODEL = "board_segmenter.tflite"
     const val SHOGIBOARD = "shogiboard1.jpg"
     const val SHOGIBOARD_MASK_REFERENCE = "shogiboard1_reference_mask.png"
     const val SHOGIBOARD_LOW_RESOLUTION = "shogiboard1_low_resolution.png"
