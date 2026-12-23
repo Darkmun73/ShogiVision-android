@@ -13,6 +13,7 @@ import io.github.darkmun.shogivision.android.data.opencv.ReadMode
 import io.github.darkmun.shogivision.android.data.opencv.decodeImage
 import io.github.darkmun.shogivision.android.data.opencv.use
 import io.github.darkmun.shogivision.android.data.readBytes
+import io.github.darkmun.shogivision.android.data.toRawRgbImage
 import io.github.darkmun.shogivision.android.domain.model.RawRgbImage
 import org.junit.After
 import org.junit.Assert
@@ -154,22 +155,6 @@ class YoloCornerDetectorTest {
         val normalizedError = meanDistance / scale
         return normalizedError.coerceIn(0.0, 1.0)
     }
-
-    private fun ByteArray.toRawRgbImage(): RawRgbImage =
-        decodeImage(this, ReadMode.Color).use { bgr ->
-            Mat().use { rgb ->
-                Imgproc.cvtColor(bgr, rgb, Imgproc.COLOR_BGR2RGB)
-
-                val size = rgb.rows() * rgb.cols() * 3
-                val pixels = ByteArray(size)
-                rgb.get(0, 0, pixels)
-                RawRgbImage(
-                    pixels,
-                    width = rgb.cols(),
-                    height = rgb.rows()
-                )
-            }
-        }
 
     companion object {
         @JvmStatic
