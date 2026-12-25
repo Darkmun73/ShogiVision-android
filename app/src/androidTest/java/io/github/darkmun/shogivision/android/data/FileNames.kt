@@ -8,6 +8,7 @@ object FileNames {
     const val SHOGIBOARD_LOW_RESOLUTION = "shogiboard1_low_resolution.png"
     const val SHOGIBOARD_PART = "shogiboard_part.jpg"
     const val SHOGIBOARD_PART_MASK_REFERENCE = "shogiboard_part_reference_mask.png"
+    const val SHOGIBOARD_FOR_WARP = "shogiboard2.jpg"
     const val SHOGIBOARD_WARPED_PERSPECTIVE = "shogiboard_perspective_warp.png"
     const val NOBOARD = "cat_under_bed.jpg"
 }
