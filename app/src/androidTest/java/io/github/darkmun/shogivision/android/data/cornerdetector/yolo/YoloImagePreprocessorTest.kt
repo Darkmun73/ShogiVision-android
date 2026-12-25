@@ -1,6 +1,7 @@
 package io.github.darkmun.shogivision.android.data.cornerdetector.yolo
 
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import io.github.darkmun.shogivision.android.data.divBy
 import org.junit.Assert
 import org.junit.BeforeClass
 import org.junit.Test
@@ -159,11 +160,4 @@ class YoloImagePreprocessorTest {
 @OptIn(ExperimentalUnsignedTypes::class)
 private fun byteArrayOfUBytes(vararg elements: UByte): ByteArray {
     return elements.toByteArray()
-}
-
-private fun FloatArray.divBy(value: Float): FloatArray {
-    for (i in indices) {
-        this[i] /= value
-    }
-    return this
 }

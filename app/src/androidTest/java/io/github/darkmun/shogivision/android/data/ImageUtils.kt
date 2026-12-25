@@ -22,3 +22,10 @@ fun ByteArray.toRawRgbImage(): RawRgbImage =
             )
         }
     }
+
+fun FloatArray.divBy(value: Float): FloatArray {
+    for (i in indices) {
+        this[i] /= value
+    }
+    return this
+}
