@@ -2,6 +2,7 @@ package io.github.darkmun.shogivision.android.data.cornerdetector.yolo
 
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import io.github.darkmun.shogivision.android.data.model.Point2D
+import io.github.darkmun.shogivision.android.data.opencv.OpenCvTest
 import io.github.darkmun.shogivision.android.data.opencv.use
 import org.junit.Assert
 import org.junit.BeforeClass
@@ -12,7 +13,7 @@ import org.opencv.core.CvType
 import org.opencv.core.Mat
 
 @RunWith(AndroidJUnit4::class)
-class YoloMaskDecoderTest {
+class YoloMaskDecoderTest: OpenCvTest() {
     @Test
     fun createMask_prototypeOutputSizeDoesNotMatch_throwsIllegalArgumentException() {
         val imageWidth = 2; val imageHeight = 2
@@ -152,13 +153,5 @@ class YoloMaskDecoderTest {
         Assert.assertEquals(expectedCols, actual?.cols())
         Assert.assertEquals(CvType.CV_8UC1, actual?.type())
         Assert.assertArrayEquals(expectedByteArray, actualByteArray)
-    }
-
-    companion object {
-        @JvmStatic
-        @BeforeClass
-        fun loadOpenCv() {
-            Assert.assertTrue("OpenCV initialization failed!", OpenCVLoader.initLocal())
-        }
     }
 }

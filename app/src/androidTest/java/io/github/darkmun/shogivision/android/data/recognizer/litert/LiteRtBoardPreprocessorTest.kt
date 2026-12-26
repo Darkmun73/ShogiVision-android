@@ -2,6 +2,7 @@ package io.github.darkmun.shogivision.android.data.recognizer.litert
 
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import io.github.darkmun.shogivision.android.data.divBy
+import io.github.darkmun.shogivision.android.data.opencv.OpenCvTest
 import io.github.darkmun.shogivision.android.domain.model.RawRgbImage
 import org.junit.Assert
 import org.junit.BeforeClass
@@ -11,7 +12,7 @@ import org.opencv.android.OpenCVLoader
 import kotlin.math.abs
 
 @RunWith(AndroidJUnit4::class)
-class LiteRtBoardPreprocessorTest {
+class LiteRtBoardPreprocessorTest: OpenCvTest() {
     private val delta = 1e-4f
 
     @Test
@@ -102,13 +103,5 @@ class LiteRtBoardPreprocessorTest {
             }
         }
         return RawRgbImage(pixels, width, height)
-    }
-
-    companion object {
-        @JvmStatic
-        @BeforeClass
-        fun loadOpenCv() {
-            Assert.assertTrue("OpenCV initialization failed!", OpenCVLoader.initLocal())
-        }
     }
 }

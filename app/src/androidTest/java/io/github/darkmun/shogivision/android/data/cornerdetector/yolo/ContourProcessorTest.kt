@@ -1,6 +1,7 @@
 package io.github.darkmun.shogivision.android.data.cornerdetector.yolo
 
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import io.github.darkmun.shogivision.android.data.opencv.OpenCvTest
 import io.github.darkmun.shogivision.android.data.opencv.use
 import org.junit.Assert
 import org.junit.BeforeClass
@@ -15,7 +16,7 @@ import org.opencv.core.Scalar
 import org.opencv.imgproc.Imgproc
 
 @RunWith(AndroidJUnit4::class)
-class ContourProcessorTest {
+class ContourProcessorTest: OpenCvTest() {
     private val contourProcessor = ContourProcessor()
 
     @Test
@@ -113,14 +114,6 @@ class ContourProcessorTest {
 
         val result = approxPoints?.sortedWith(compareBy({ it.x }, { it.y }))
         Assert.assertEquals(expected, result)
-    }
-
-    companion object {
-        @JvmStatic
-        @BeforeClass
-        fun loadOpenCv() {
-            Assert.assertTrue("OpenCV initialization failed!", OpenCVLoader.initLocal())
-        }
     }
 
 }

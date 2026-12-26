@@ -7,6 +7,7 @@ import androidx.test.platform.app.InstrumentationRegistry
 import com.google.ai.edge.litert.Accelerator
 import com.google.ai.edge.litert.CompiledModel
 import io.github.darkmun.shogivision.android.data.FileNames
+import io.github.darkmun.shogivision.android.data.opencv.OpenCvTest
 import io.github.darkmun.shogivision.android.data.opencv.ReadMode
 import io.github.darkmun.shogivision.android.data.opencv.decodeImage
 import io.github.darkmun.shogivision.android.data.opencv.use
@@ -22,7 +23,7 @@ import org.opencv.core.Core
 import org.opencv.core.Mat
 
 @RunWith(AndroidJUnit4::class)
-class YoloV8LiteRtSingleSegTest {
+class YoloV8LiteRtSingleSegTest: OpenCvTest() {
     private val testAssetManager = InstrumentationRegistry.getInstrumentation().context.assets
     private lateinit var compiledModel: CompiledModel
     private lateinit var segmenter: YoloV8LiteRtSingleSeg
@@ -107,14 +108,6 @@ class YoloV8LiteRtSingleSegTest {
         } finally {
             intersectionMat.release()
             unionMat.release()
-        }
-    }
-
-    companion object {
-        @JvmStatic
-        @BeforeClass
-        fun loadOpenCv() {
-            Assert.assertTrue("OpenCV initialization failed!", OpenCVLoader.initLocal())
         }
     }
 }

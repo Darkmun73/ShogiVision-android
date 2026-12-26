@@ -7,6 +7,7 @@ import androidx.test.platform.app.InstrumentationRegistry
 import com.google.ai.edge.litert.Accelerator
 import com.google.ai.edge.litert.CompiledModel
 import io.github.darkmun.shogivision.android.data.FileNames
+import io.github.darkmun.shogivision.android.data.opencv.OpenCvTest
 import io.github.darkmun.shogivision.android.data.readBytes
 import io.github.darkmun.shogivision.android.data.toRawRgbImage
 import io.github.darkmun.shogivision.android.domain.model.Direction
@@ -21,7 +22,7 @@ import org.junit.runner.RunWith
 import org.opencv.android.OpenCVLoader
 
 @RunWith(AndroidJUnit4::class)
-class LiteRtPieceRecognizerTest {
+class LiteRtPieceRecognizerTest: OpenCvTest() {
 
     private val testAssetManager = InstrumentationRegistry.getInstrumentation().context.assets
     private lateinit var compiledModel: CompiledModel
@@ -57,13 +58,5 @@ class LiteRtPieceRecognizerTest {
         val recognizedPieces = pieceRecognizer.recognizeBoard(boardImage)
 
         Assert.assertEquals(expectedPieces, recognizedPieces)
-    }
-
-    companion object {
-        @JvmStatic
-        @BeforeClass
-        fun loadOpenCv() {
-            Assert.assertTrue("OpenCV initialization failed!", OpenCVLoader.initLocal())
-        }
     }
 }

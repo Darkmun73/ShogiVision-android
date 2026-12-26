@@ -5,6 +5,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import io.github.darkmun.shogivision.android.data.model.Point2D
 import io.github.darkmun.shogivision.android.data.model.QuadrilateralCorners
+import io.github.darkmun.shogivision.android.data.opencv.OpenCvTest
 import io.github.darkmun.shogivision.android.data.opencv.toMat
 import io.github.darkmun.shogivision.android.data.opencv.use
 import org.junit.Assert
@@ -20,7 +21,7 @@ import org.opencv.core.Size
 import org.opencv.imgproc.Imgproc
 
 @RunWith(AndroidJUnit4::class)
-class PerspectiveWarperTest {
+class PerspectiveWarperTest: OpenCvTest() {
 
     private val testAssetManager = InstrumentationRegistry.getInstrumentation().context.assets
 
@@ -161,13 +162,5 @@ class PerspectiveWarperTest {
         ).forEach { it.release() }
 
         return avgSsim
-    }
-
-    companion object {
-        @JvmStatic
-        @BeforeClass
-        fun loadOpenCv() {
-            Assert.assertTrue("OpenCV initialization failed!", OpenCVLoader.initLocal())
-        }
     }
 }

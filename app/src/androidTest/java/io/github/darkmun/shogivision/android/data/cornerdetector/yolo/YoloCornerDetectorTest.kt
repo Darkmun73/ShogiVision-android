@@ -9,6 +9,7 @@ import com.google.ai.edge.litert.CompiledModel
 import io.github.darkmun.shogivision.android.data.FileNames
 import io.github.darkmun.shogivision.android.data.model.QuadrilateralCorners
 import io.github.darkmun.shogivision.android.data.model.Point2D
+import io.github.darkmun.shogivision.android.data.opencv.OpenCvTest
 import io.github.darkmun.shogivision.android.data.opencv.ReadMode
 import io.github.darkmun.shogivision.android.data.opencv.decodeImage
 import io.github.darkmun.shogivision.android.data.opencv.use
@@ -29,7 +30,7 @@ import kotlin.math.hypot
 import kotlin.math.sqrt
 
 @RunWith(AndroidJUnit4::class)
-class YoloCornerDetectorTest {
+class YoloCornerDetectorTest: OpenCvTest() {
     private val testAssetManager = InstrumentationRegistry.getInstrumentation().context.assets
     private lateinit var compiledModel: CompiledModel
     private lateinit var segmenter: YoloV8LiteRtSingleSeg
@@ -154,13 +155,5 @@ class YoloCornerDetectorTest {
 
         val normalizedError = meanDistance / scale
         return normalizedError.coerceIn(0.0, 1.0)
-    }
-
-    companion object {
-        @JvmStatic
-        @BeforeClass
-        fun loadOpenCv() {
-            Assert.assertTrue("OpenCV initialization failed!", OpenCVLoader.initLocal())
-        }
     }
 }

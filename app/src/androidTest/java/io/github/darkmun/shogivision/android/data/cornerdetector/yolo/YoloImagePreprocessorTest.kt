@@ -2,6 +2,7 @@ package io.github.darkmun.shogivision.android.data.cornerdetector.yolo
 
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import io.github.darkmun.shogivision.android.data.divBy
+import io.github.darkmun.shogivision.android.data.opencv.OpenCvTest
 import org.junit.Assert
 import org.junit.BeforeClass
 import org.junit.Test
@@ -13,7 +14,7 @@ import org.opencv.core.Mat
 import org.opencv.core.Scalar
 
 @RunWith(AndroidJUnit4::class)
-class YoloImagePreprocessorTest {
+class YoloImagePreprocessorTest: OpenCvTest() {
     private val delta = 1e-4f
 
     @Test
@@ -142,17 +143,6 @@ class YoloImagePreprocessorTest {
             try {
                 preprocessor.prepareInput(imageMat)
             } finally { imageMat.release() }
-        }
-    }
-
-    companion object {
-        @JvmStatic
-        @BeforeClass
-        fun loadOpenCv() {
-            Assert.assertTrue(
-                "OpenCV initialization failed!",
-                OpenCVLoader.initLocal()
-            )
         }
     }
 }
