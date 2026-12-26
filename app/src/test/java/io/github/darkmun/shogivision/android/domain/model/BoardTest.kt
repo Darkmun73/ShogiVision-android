@@ -5,28 +5,35 @@ import org.junit.Test
 
 class BoardTest {
     @Test
-    fun createBoard_nonPositiveFilesCount_throwsIllegalArgumentException() {
+    fun createBoard_emptyBoard_throwsIllegalArgumentException() {
         assertThrows(IllegalArgumentException::class.java) {
-            Board(-1, 9)
-        }
-        assertThrows(IllegalArgumentException::class.java) {
-            Board(0, 9)
+            Board(emptyList())
         }
     }
 
     @Test
-    fun createBoard_nonPositiveRanksCount_throwsIllegalArgumentException() {
+    fun createBoard_firstRankIsEmpty_throwsIllegalArgumentException() {
         assertThrows(IllegalArgumentException::class.java) {
-            Board(9, -1)
+            Board(listOf(mutableListOf()))
         }
-        assertThrows(IllegalArgumentException::class.java) {
-            Board(9, 0)
-        }
+    }
+
+    @Test
+    fun createBoard_nonEmptyBoard_setsRanksAndFilesCounts() {
+        val board = Board(
+            listOf(
+                mutableListOf(null, null, null),
+                mutableListOf(null, null, null)
+            )
+        )
+
+        assertEquals(2, board.ranksCount)
+        assertEquals(3, board.filesCount)
     }
 
     @Test
     fun getPiece_coordinatesAreOutOfBoardBounds_throwsIllegalArgumentException() {
-        val board = Board(9, 9)
+        val board = createBoard(9, 9)
 
         assertThrows(IllegalArgumentException::class.java) {
             board.getPiece(-1, 5)
@@ -44,7 +51,7 @@ class BoardTest {
 
     @Test
     fun getPiece_thereIsNoPiece_returnsNull() {
-        val board = Board(9, 9)
+        val board = createBoard(9, 9)
 
         val piece = board.getPiece(5, 5)
 
@@ -53,7 +60,7 @@ class BoardTest {
 
     @Test
     fun setPiece_coordinatesAreOutOfBoardBounds_throwsIllegalArgumentException() {
-        val board = Board(9, 9)
+        val board = createBoard(9, 9)
         val piece = Piece(PieceType.PAWN, Direction.UP)
 
         assertThrows(IllegalArgumentException::class.java) {
@@ -72,7 +79,7 @@ class BoardTest {
 
     @Test
     fun setAndGetPiece_atValidCoordinates_returnsSamePiece() {
-        val board = Board(9, 9)
+        val board = createBoard(9, 9)
         val newPiece = Piece(PieceType.PAWN, Direction.UP)
 
         board.setPiece(5, 5, newPiece)
@@ -83,7 +90,7 @@ class BoardTest {
 
     @Test
     fun setAndGetPiece_atBoardCorners_returnsSamePiece() {
-        val board = Board(3, 2)
+        val board = createBoard(files = 3, ranks = 2)
         val firstCornerPiece = Piece(PieceType.PAWN, Direction.UP)
         val lastCornerPiece = Piece(PieceType.KNIGHT, Direction.DOWN)
 
@@ -98,7 +105,7 @@ class BoardTest {
 
     @Test
     fun setPiece_cellAlreadyContainsPiece_replacesPiece() {
-        val board = Board(9, 9)
+        val board = createBoard(9, 9)
         val originalPiece = Piece(PieceType.PAWN, Direction.UP)
         val replacementPiece = Piece(PieceType.LANCE, Direction.DOWN)
 
@@ -107,4 +114,7 @@ class BoardTest {
 
         assertEquals(replacementPiece, board.getPiece(5, 5))
     }
+
+    private fun createBoard(files: Int, ranks: Int): Board =
+        Board(List(ranks) { MutableList(files) { null } })
 }

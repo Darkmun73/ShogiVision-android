@@ -1,17 +1,15 @@
 package io.github.darkmun.shogivision.android.domain.model
 
 class Board(
-    val filesCount: Int,
-    val ranksCount: Int
+    boardPieces: List<List<Piece?>>
 ) {
-    private val board: List<MutableList<Piece?>>
+    private val board: List<MutableList<Piece?>> = boardPieces.map { it.toMutableList() }
 
     init {
-        require(filesCount > 0) { "filesCount must be positive, got $filesCount" }
-        require(ranksCount > 0) { "ranksCount must be positive, got $ranksCount" }
-
-        board = List(ranksCount) { MutableList(filesCount) { null } }
+        require(board.isNotEmpty() && board.first().isNotEmpty()) { "Board is empty" }
     }
+    val ranksCount = board.size
+    val filesCount = board.first().size
 
     fun getPiece(file: Int, rank: Int): Piece? {
         requireValidCoordinates(file, rank)
