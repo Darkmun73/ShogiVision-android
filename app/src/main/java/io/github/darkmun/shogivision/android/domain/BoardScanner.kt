@@ -1,0 +1,7 @@
+package io.github.darkmun.shogivision.android.domain
+
+import io.github.darkmun.shogivision.android.domain.model.RawRgbImage
+
+interface BoardScanner {
+    fun scan(image: RawRgbImage): RawRgbImage
+}
