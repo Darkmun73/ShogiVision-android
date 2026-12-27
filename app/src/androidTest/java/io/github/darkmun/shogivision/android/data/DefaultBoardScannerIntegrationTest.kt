@@ -71,30 +71,5 @@ class DefaultBoardScannerIntegrationTest: OpenCvTest() {
         val ssim = computeSlidingWindowSsim(warpedResultMat, warpedReferenceMat)
         Log.d("Test", "SSIM: $ssim")
         Assert.assertTrue(ssim > 0.9)
-//        val image = RawRgbImage(
-//            pixels = ByteArray(5 * 5 * 3) { it.toByte() },
-//            width = 5,
-//            height = 5
-//        )
-//        val corners = QuadrilateralCorners(
-//            topLeftCorner = Point2D(1, 1),
-//            topRightCorner = Point2D(3, 1),
-//            bottomLeftCorner = Point2D(1, 3),
-//            bottomRightCorner = Point2D(3, 3)
-//        )
-//        val detector = FixedCornerDetector(corners)
-//        val scanner = DefaultBoardScanner(detector)
-//
-//        val result = scanner.scan(image)
-//
-//        assertEquals(3, result.width)
-//        assertEquals(3, result.height)
-//        assertNotSame(image, result)
     }
-
-//    private class FixedCornerDetector(
-//        private val corners: QuadrilateralCorners
-//    ) : BoardCornerDetector {
-//        override fun getCorners(image: RawRgbImage) = corners
-//    }
 }

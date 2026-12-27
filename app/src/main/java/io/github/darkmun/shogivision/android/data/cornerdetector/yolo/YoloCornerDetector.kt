@@ -44,13 +44,4 @@ class YoloCornerDetector(
             bottomRightCorner = lowerPoints[1].toPoint2DInt(),
         )
     }
-
-//    //TODO: do i need minus 1
-//    private fun fullImageCorners(width: Int, height: Int) =
-//        Corners(
-//            topLeftCorner = Point2D(0, 0),
-//            topRightCorner = Point2D(width-1, 0),
-//            bottomLeftCorner = Point2D(0, height-1),
-//            bottomRightCorner = Point2D(width-1, height-1)
-//        )
 }
