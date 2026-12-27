@@ -2,12 +2,14 @@ package io.github.darkmun.shogivision.android.domain.usecase
 
 import io.github.darkmun.shogivision.android.domain.BoardReader
 import io.github.darkmun.shogivision.android.domain.BoardScanner
+import io.github.darkmun.shogivision.android.domain.Result
+import io.github.darkmun.shogivision.android.domain.failure.ScanFailure
 import io.github.darkmun.shogivision.android.domain.model.Board
 import io.github.darkmun.shogivision.android.domain.model.RawRgbImage
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.verifySequence
-import org.junit.Assert.assertSame
+import org.junit.Assert.assertEquals
 import org.junit.Test
 
 class DigitizeBoardFromImageUseCaseTest {
@@ -20,12 +22,12 @@ class DigitizeBoardFromImageUseCaseTest {
         val boardScanner = mockk<BoardScanner>()
         val boardReader = mockk<BoardReader>()
 
-        every { boardScanner.scan(inputImage) } returns scannedImage
-        every { boardReader.read(scannedImage) } returns expectedBoard
+        every { boardScanner.scan(inputImage) } returns Result.Success(scannedImage)
+        every { boardReader.read(scannedImage) } returns Result.Success(expectedBoard)
 
         val result = DigitizeBoardFromImageUseCase(boardScanner, boardReader)(inputImage)
 
-        assertSame(expectedBoard, result)
+        assertEquals(Result.Success(expectedBoard), result)
         verifySequence {
             boardScanner.scan(inputImage)
             boardReader.read(scannedImage)

@@ -1,8 +1,10 @@
 package io.github.darkmun.shogivision.android.data
 
 import io.github.darkmun.shogivision.android.data.cornerdetector.BoardCornerDetector
+import io.github.darkmun.shogivision.android.domain.Result
+import io.github.darkmun.shogivision.android.domain.failure.ScanFailure
 import io.github.darkmun.shogivision.android.domain.model.RawRgbImage
-import org.junit.Assert.assertSame
+import org.junit.Assert.assertEquals
 import org.junit.Test
 
 class DefaultBoardScannerTest {
@@ -15,7 +17,7 @@ class DefaultBoardScannerTest {
 
         val result = scanner.scan(image)
 
-        assertSame(image, result)
+        assertEquals(Result.Failure(ScanFailure.BoardNotFound), result)
     }
 
     private class NullCornerDetector : BoardCornerDetector {

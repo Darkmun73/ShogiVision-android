@@ -15,6 +15,7 @@ import io.github.darkmun.shogivision.android.data.model.QuadrilateralCorners
 import io.github.darkmun.shogivision.android.data.opencv.OpenCvTest
 import io.github.darkmun.shogivision.android.data.opencv.toMat
 import io.github.darkmun.shogivision.android.data.opencv.use
+import io.github.darkmun.shogivision.android.domain.Result
 import io.github.darkmun.shogivision.android.domain.model.RawRgbImage
 import org.junit.After
 import org.junit.Assert
@@ -66,8 +67,10 @@ class DefaultBoardScannerIntegrationTest: OpenCvTest() {
             }
         }
 
-        val warpedResult = defaultBoardScanner.scan(boardImage)
+        val scanResult = defaultBoardScanner.scan(boardImage)
 
+        Assert.assertTrue(scanResult is Result.Success)
+        val warpedResult = (scanResult as Result.Success).data
         val warpedResultMat = warpedResult.toMat().use { warpedResultMat ->
             Mat().apply {
                 Imgproc.resize(warpedResultMat, this, Size(1152.0, 1152.0))
