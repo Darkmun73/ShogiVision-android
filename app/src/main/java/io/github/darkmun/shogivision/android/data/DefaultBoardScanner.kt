@@ -1,7 +1,6 @@
 package io.github.darkmun.shogivision.android.data
 
 import io.github.darkmun.shogivision.android.data.cornerdetector.BoardCornerDetector
-import io.github.darkmun.shogivision.android.domain.model.Board
 import io.github.darkmun.shogivision.android.domain.BoardScanner
 import io.github.darkmun.shogivision.android.domain.Result
 import io.github.darkmun.shogivision.android.domain.failure.ScanFailure

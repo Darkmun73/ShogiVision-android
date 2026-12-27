@@ -8,10 +8,10 @@ import io.github.darkmun.shogivision.android.domain.model.RawRgbImage
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.verify
-import org.opencv.core.CvException
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import org.opencv.core.CvException
 
 class DefaultBoardReaderTest {
 

@@ -3,7 +3,6 @@ package io.github.darkmun.shogivision.android.data.recognizer.litert
 import com.google.ai.edge.litert.CompiledModel
 import com.google.ai.edge.litert.TensorBuffer
 import io.github.darkmun.shogivision.android.data.recognizer.PieceRecognizer
-import io.github.darkmun.shogivision.android.data.recognizer.PositionedPiece
 import io.github.darkmun.shogivision.android.domain.model.Piece
 import io.github.darkmun.shogivision.android.domain.model.RawRgbImage
 

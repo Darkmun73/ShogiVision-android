@@ -4,9 +4,9 @@ import io.github.darkmun.shogivision.android.data.cornerdetector.BoardCornerDete
 import io.github.darkmun.shogivision.android.domain.Result
 import io.github.darkmun.shogivision.android.domain.failure.ScanFailure
 import io.github.darkmun.shogivision.android.domain.model.RawRgbImage
-import org.opencv.core.CvException
 import org.junit.Assert.assertEquals
 import org.junit.Test
+import org.opencv.core.CvException
 
 class DefaultBoardScannerTest {
 

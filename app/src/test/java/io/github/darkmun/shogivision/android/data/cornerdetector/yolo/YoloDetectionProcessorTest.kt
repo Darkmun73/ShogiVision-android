@@ -1,7 +1,7 @@
 package io.github.darkmun.shogivision.android.data.cornerdetector.yolo
 
 import io.github.darkmun.shogivision.android.data.model.Point2D
-import org.junit.Assert.*
+import org.junit.Assert
 import org.junit.Test
 
 class YoloDetectionProcessorTest {
@@ -10,7 +10,7 @@ class YoloDetectionProcessorTest {
     fun processDetections_outputSizeDoesNotMatch_throwsIllegalArgumentException() {
         val processor = YoloDetectionProcessor(2, 2, 1)
 
-        assertThrows(IllegalArgumentException::class.java) {
+        Assert.assertThrows(IllegalArgumentException::class.java) {
             processor.processDetections(FloatArray(13), 0.5f, 100, 100)
         }
     }
@@ -45,9 +45,9 @@ class YoloDetectionProcessorTest {
 
         val resultDetections = processor.processDetections(output, 0.5f, 200, 100)
 
-        assertEquals(2, resultDetections.size)
-        assertEquals(expectedDetections[0], resultDetections[0])
-        assertEquals(expectedDetections[1], resultDetections[1])
+        Assert.assertEquals(2, resultDetections.size)
+        Assert.assertEquals(expectedDetections[0], resultDetections[0])
+        Assert.assertEquals(expectedDetections[1], resultDetections[1])
     }
 
     @Test
@@ -57,7 +57,7 @@ class YoloDetectionProcessorTest {
 
         val detections = processor.processDetections(output, 0.5f, 100, 100)
 
-        assertTrue(detections.isEmpty())
+        Assert.assertTrue(detections.isEmpty())
     }
 
     @Test
@@ -68,7 +68,7 @@ class YoloDetectionProcessorTest {
 
         val resultDetections = processor.processDetections(output, 0.5f, 100, 100)
 
-        assertEquals(listOf(expectedDetection), resultDetections)
+        Assert.assertEquals(listOf(expectedDetection), resultDetections)
     }
 
     @Test
@@ -79,7 +79,7 @@ class YoloDetectionProcessorTest {
 
         val detection = processor.processDetections(output, 0.5f, 100, 100).single()
 
-        assertEquals(expectedBox, detection.box)
+        Assert.assertEquals(expectedBox, detection.box)
     }
 
     @Test
@@ -91,7 +91,7 @@ class YoloDetectionProcessorTest {
 
         val resultDetections = processor.applyNms(listOf(low, high), 0.5f)
 
-        assertEquals(expectedDetections, resultDetections)
+        Assert.assertEquals(expectedDetections, resultDetections)
     }
 
     @Test
@@ -103,7 +103,7 @@ class YoloDetectionProcessorTest {
 
         val resultDetections = processor.applyNms(listOf(first, second), 0.5f)
 
-        assertEquals(expectedDetections, resultDetections)
+        Assert.assertEquals(expectedDetections, resultDetections)
     }
 
     @Test
@@ -115,7 +115,7 @@ class YoloDetectionProcessorTest {
 
         val resultDetections = processor.applyNms(listOf(first, second), 0.5f)
 
-        assertEquals(expectedDetections, resultDetections)
+        Assert.assertEquals(expectedDetections, resultDetections)
     }
 
     @Test
@@ -127,7 +127,7 @@ class YoloDetectionProcessorTest {
 
         val resultDetections = processor.applyNms(listOf(first, second), 0.5f)
 
-        assertEquals(expectedDetections, resultDetections)
+        Assert.assertEquals(expectedDetections, resultDetections)
     }
 
     @Test
@@ -137,7 +137,7 @@ class YoloDetectionProcessorTest {
 
         val resultDetections = processor.applyNms(emptyList(), 0.5f)
 
-        assertEquals(expectedDetections, resultDetections)
+        Assert.assertEquals(expectedDetections, resultDetections)
     }
 
     @Test
@@ -148,7 +148,7 @@ class YoloDetectionProcessorTest {
 
         val resultDetections = processor.applyNms(listOf(onlyDetection), 0.5f)
 
-        assertEquals(expectedDetections, resultDetections)
+        Assert.assertEquals(expectedDetections, resultDetections)
     }
 
     private fun defaultDetection(box: Box, score: Float, classId: Int) =

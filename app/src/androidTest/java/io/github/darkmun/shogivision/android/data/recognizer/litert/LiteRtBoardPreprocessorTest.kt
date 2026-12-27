@@ -5,10 +5,8 @@ import io.github.darkmun.shogivision.android.data.divBy
 import io.github.darkmun.shogivision.android.data.opencv.OpenCvTest
 import io.github.darkmun.shogivision.android.domain.model.RawRgbImage
 import org.junit.Assert
-import org.junit.BeforeClass
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.opencv.android.OpenCVLoader
 import kotlin.math.abs
 
 @RunWith(AndroidJUnit4::class)

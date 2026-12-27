@@ -1,19 +1,19 @@
 package io.github.darkmun.shogivision.android.domain.model
 
-import org.junit.Assert.*
+import org.junit.Assert
 import org.junit.Test
 
 class BoardTest {
     @Test
     fun createBoard_emptyBoard_throwsIllegalArgumentException() {
-        assertThrows(IllegalArgumentException::class.java) {
+        Assert.assertThrows(IllegalArgumentException::class.java) {
             Board(emptyList())
         }
     }
 
     @Test
     fun createBoard_firstRankIsEmpty_throwsIllegalArgumentException() {
-        assertThrows(IllegalArgumentException::class.java) {
+        Assert.assertThrows(IllegalArgumentException::class.java) {
             Board(listOf(mutableListOf()))
         }
     }
@@ -27,24 +27,24 @@ class BoardTest {
             )
         )
 
-        assertEquals(2, board.ranksCount)
-        assertEquals(3, board.filesCount)
+        Assert.assertEquals(2, board.ranksCount)
+        Assert.assertEquals(3, board.filesCount)
     }
 
     @Test
     fun getPiece_coordinatesAreOutOfBoardBounds_throwsIllegalArgumentException() {
         val board = createBoard(9, 9)
 
-        assertThrows(IllegalArgumentException::class.java) {
+        Assert.assertThrows(IllegalArgumentException::class.java) {
             board.getPiece(-1, 5)
         }
-        assertThrows(IllegalArgumentException::class.java) {
+        Assert.assertThrows(IllegalArgumentException::class.java) {
             board.getPiece(5, -1)
         }
-        assertThrows(IllegalArgumentException::class.java) {
+        Assert.assertThrows(IllegalArgumentException::class.java) {
             board.getPiece(10, 5)
         }
-        assertThrows(IllegalArgumentException::class.java) {
+        Assert.assertThrows(IllegalArgumentException::class.java) {
             board.getPiece(5, 10)
         }
     }
@@ -55,7 +55,7 @@ class BoardTest {
 
         val piece = board.getPiece(5, 5)
 
-        assertNull(piece)
+        Assert.assertNull(piece)
     }
 
     @Test
@@ -63,16 +63,16 @@ class BoardTest {
         val board = createBoard(9, 9)
         val piece = Piece(PieceType.PAWN, Direction.UP)
 
-        assertThrows(IllegalArgumentException::class.java) {
+        Assert.assertThrows(IllegalArgumentException::class.java) {
             board.setPiece(-1, 5, piece)
         }
-        assertThrows(IllegalArgumentException::class.java) {
+        Assert.assertThrows(IllegalArgumentException::class.java) {
             board.setPiece(5, -1, piece)
         }
-        assertThrows(IllegalArgumentException::class.java) {
+        Assert.assertThrows(IllegalArgumentException::class.java) {
             board.setPiece(10, 5, piece)
         }
-        assertThrows(IllegalArgumentException::class.java) {
+        Assert.assertThrows(IllegalArgumentException::class.java) {
             board.setPiece(5, 10, piece)
         }
     }
@@ -85,7 +85,7 @@ class BoardTest {
         board.setPiece(5, 5, newPiece)
         val gottenPiece = board.getPiece(5, 5)
 
-        assertEquals(newPiece, gottenPiece)
+        Assert.assertEquals(newPiece, gottenPiece)
     }
 
     @Test
@@ -99,8 +99,8 @@ class BoardTest {
         val gottenFirstCornerPiece = board.getPiece(1, 1)
         val gottenLastCornerPiece = board.getPiece(board.filesCount, board.ranksCount)
 
-        assertEquals(firstCornerPiece, gottenFirstCornerPiece)
-        assertEquals(lastCornerPiece, gottenLastCornerPiece)
+        Assert.assertEquals(firstCornerPiece, gottenFirstCornerPiece)
+        Assert.assertEquals(lastCornerPiece, gottenLastCornerPiece)
     }
 
     @Test
@@ -112,7 +112,7 @@ class BoardTest {
         board.setPiece(5, 5, originalPiece)
         board.setPiece(5, 5, replacementPiece)
 
-        assertEquals(replacementPiece, board.getPiece(5, 5))
+        Assert.assertEquals(replacementPiece, board.getPiece(5, 5))
     }
 
     private fun createBoard(files: Int, ranks: Int): Board =

@@ -4,10 +4,8 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import io.github.darkmun.shogivision.android.data.divBy
 import io.github.darkmun.shogivision.android.data.opencv.OpenCvTest
 import org.junit.Assert
-import org.junit.BeforeClass
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.opencv.android.OpenCVLoader
 import org.opencv.core.CvException
 import org.opencv.core.CvType
 import org.opencv.core.Mat
