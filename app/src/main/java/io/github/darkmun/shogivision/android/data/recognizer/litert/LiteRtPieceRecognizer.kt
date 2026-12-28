@@ -19,15 +19,15 @@ class LiteRtPieceRecognizer(
     private val model: CompiledModel,
     inputNamePieces: String,
     outputNamePieceType: String,
-    outputNamePieceSide: String,
+    outputNamePieceDirection: String,
     private val dispatcher: CoroutineDispatcher = Dispatchers.Default
 ): PieceRecognizer, AutoCloseable {
     private val inputShape: List<Int> = model.getInputTensorType(inputNamePieces).layout?.dimensions
     ?: error("Model input '$inputNamePieces' has no shape information")
     private val pieceTypeShape: List<Int> = model.getOutputTensorType(outputNamePieceType).layout?.dimensions
         ?: error("Model output '$outputNamePieceType' has no shape information")
-    private val pieceDirectionShape: List<Int> = model.getOutputTensorType(outputNamePieceSide).layout?.dimensions
-        ?: error("Model output '$outputNamePieceSide' has no shape information")
+    private val pieceDirectionShape: List<Int> = model.getOutputTensorType(outputNamePieceDirection).layout?.dimensions
+        ?: error("Model output '$outputNamePieceDirection' has no shape information")
     private val inputs: List<TensorBuffer> = model.createInputBuffers()
     private val outputs: List<TensorBuffer> = model.createOutputBuffers()
 
