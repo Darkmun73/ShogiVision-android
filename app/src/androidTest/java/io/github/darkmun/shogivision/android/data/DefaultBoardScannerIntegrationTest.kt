@@ -12,6 +12,7 @@ import io.github.darkmun.shogivision.android.data.cornerdetector.yolo.YoloV8Lite
 import io.github.darkmun.shogivision.android.data.opencv.OpenCvTest
 import io.github.darkmun.shogivision.android.data.opencv.toMat
 import io.github.darkmun.shogivision.android.data.opencv.use
+import io.github.darkmun.shogivision.android.di.ModelAssets
 import io.github.darkmun.shogivision.android.domain.Result
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.runTest
@@ -34,7 +35,7 @@ class DefaultBoardScannerIntegrationTest: OpenCvTest() {
     @Before
     fun setUp() {
         val assetManager = ApplicationProvider.getApplicationContext<Context>().assets
-        compiledModel = CompiledModel.create(assetManager, FileNames.BOARD_SEGMENTER_MODEL, CompiledModel.Options(Accelerator.CPU))
+        compiledModel = CompiledModel.create(assetManager, ModelAssets.BOARD_SEGMENTER, CompiledModel.Options(Accelerator.CPU))
         segmenter = YoloV8LiteRtSingleSeg(compiledModel)
     }
 

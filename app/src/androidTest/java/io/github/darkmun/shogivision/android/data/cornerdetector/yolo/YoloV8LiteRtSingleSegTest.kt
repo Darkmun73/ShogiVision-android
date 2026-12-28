@@ -12,6 +12,7 @@ import io.github.darkmun.shogivision.android.data.opencv.ReadMode
 import io.github.darkmun.shogivision.android.data.opencv.decodeImage
 import io.github.darkmun.shogivision.android.data.opencv.use
 import io.github.darkmun.shogivision.android.data.readBytes
+import io.github.darkmun.shogivision.android.di.ModelAssets
 import org.junit.After
 import org.junit.Assert
 import org.junit.Before
@@ -29,7 +30,7 @@ class YoloV8LiteRtSingleSegTest: OpenCvTest() {
     @Before
     fun setUp() {
         val assetManager = ApplicationProvider.getApplicationContext<Context>().assets
-        compiledModel = CompiledModel.create(assetManager, FileNames.BOARD_SEGMENTER_MODEL, CompiledModel.Options(Accelerator.CPU))
+        compiledModel = CompiledModel.create(assetManager, ModelAssets.BOARD_SEGMENTER, CompiledModel.Options(Accelerator.CPU))
         segmenter = YoloV8LiteRtSingleSeg(compiledModel)
     }
 

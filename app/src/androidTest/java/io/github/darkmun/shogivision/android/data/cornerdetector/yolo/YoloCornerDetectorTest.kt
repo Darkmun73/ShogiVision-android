@@ -12,6 +12,7 @@ import io.github.darkmun.shogivision.android.data.model.QuadrilateralCorners
 import io.github.darkmun.shogivision.android.data.opencv.OpenCvTest
 import io.github.darkmun.shogivision.android.data.readBytes
 import io.github.darkmun.shogivision.android.data.toRawRgbImage
+import io.github.darkmun.shogivision.android.di.ModelAssets
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.runTest
 import org.junit.After
@@ -32,7 +33,7 @@ class YoloCornerDetectorTest: OpenCvTest() {
     @Before
     fun setUp() {
         val assetManager = ApplicationProvider.getApplicationContext<Context>().assets
-        compiledModel = CompiledModel.create(assetManager, FileNames.BOARD_SEGMENTER_MODEL, CompiledModel.Options(Accelerator.CPU))
+        compiledModel = CompiledModel.create(assetManager, ModelAssets.BOARD_SEGMENTER, CompiledModel.Options(Accelerator.CPU))
         segmenter = YoloV8LiteRtSingleSeg(compiledModel)
     }
 
