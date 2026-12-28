@@ -5,5 +5,5 @@ import io.github.darkmun.shogivision.android.domain.model.Board
 import io.github.darkmun.shogivision.android.domain.model.RawRgbImage
 
 interface BoardReader {
-    fun read(pureBoardImage: RawRgbImage): Result<Board, ReadFailure>
+    suspend fun read(pureBoardImage: RawRgbImage): Result<Board, ReadFailure>
 }

@@ -12,6 +12,8 @@ import io.github.darkmun.shogivision.android.data.model.QuadrilateralCorners
 import io.github.darkmun.shogivision.android.data.opencv.OpenCvTest
 import io.github.darkmun.shogivision.android.data.readBytes
 import io.github.darkmun.shogivision.android.data.toRawRgbImage
+import kotlinx.coroutines.test.StandardTestDispatcher
+import kotlinx.coroutines.test.runTest
 import org.junit.After
 import org.junit.Assert
 import org.junit.Before
@@ -26,15 +28,12 @@ class YoloCornerDetectorTest: OpenCvTest() {
     private val testAssetManager = InstrumentationRegistry.getInstrumentation().context.assets
     private lateinit var compiledModel: CompiledModel
     private lateinit var segmenter: YoloV8LiteRtSingleSeg
-    private lateinit var cornerDetector: YoloCornerDetector
 
     @Before
     fun setUp() {
         val assetManager = ApplicationProvider.getApplicationContext<Context>().assets
         compiledModel = CompiledModel.create(assetManager, FileNames.BOARD_SEGMENTER_MODEL, CompiledModel.Options(Accelerator.CPU))
         segmenter = YoloV8LiteRtSingleSeg(compiledModel)
-        cornerDetector = YoloCornerDetector(segmenter)
-
     }
 
     @After
@@ -44,7 +43,8 @@ class YoloCornerDetectorTest: OpenCvTest() {
     }
 
     @Test
-    fun getCorners_boardOnImage_errorLessThan2Percent() {
+    fun getCorners_boardOnImage_errorLessThan2Percent() = runTest {
+        val cornerDetector = YoloCornerDetector(segmenter, StandardTestDispatcher(testScheduler))
         val rawRgbImage = testAssetManager
             .readBytes(FileNames.SHOGIBOARD)
             .toRawRgbImage()
@@ -63,7 +63,8 @@ class YoloCornerDetectorTest: OpenCvTest() {
     }
 
     @Test
-    fun getCorners_boardPartOnImage_errorLessThan2Percent() {
+    fun getCorners_boardPartOnImage_errorLessThan2Percent() = runTest {
+        val cornerDetector = YoloCornerDetector(segmenter, StandardTestDispatcher(testScheduler))
         val rawRgbImage = testAssetManager
             .readBytes(FileNames.SHOGIBOARD_PART)
             .toRawRgbImage()
@@ -82,7 +83,8 @@ class YoloCornerDetectorTest: OpenCvTest() {
     }
 
     @Test
-    fun getCorners_noBoardOnImage_returnsNull() {
+    fun getCorners_noBoardOnImage_returnsNull() = runTest {
+        val cornerDetector = YoloCornerDetector(segmenter, StandardTestDispatcher(testScheduler))
         val rawRgbImage = testAssetManager
             .readBytes(FileNames.NOBOARD)
             .toRawRgbImage()
@@ -93,7 +95,8 @@ class YoloCornerDetectorTest: OpenCvTest() {
     }
 
     @Test
-    fun getCorners_lowResolutionBoardOnImage_errorLessThan2Percent() {
+    fun getCorners_lowResolutionBoardOnImage_errorLessThan2Percent() = runTest {
+        val cornerDetector = YoloCornerDetector(segmenter, StandardTestDispatcher(testScheduler))
         val rawRgbImage = testAssetManager
             .readBytes(FileNames.SHOGIBOARD_LOW_RESOLUTION)
             .toRawRgbImage()

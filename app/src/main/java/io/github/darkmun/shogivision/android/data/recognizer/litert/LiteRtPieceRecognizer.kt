@@ -5,6 +5,9 @@ import com.google.ai.edge.litert.TensorBuffer
 import io.github.darkmun.shogivision.android.data.recognizer.PieceRecognizer
 import io.github.darkmun.shogivision.android.domain.model.Piece
 import io.github.darkmun.shogivision.android.domain.model.RawRgbImage
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 private const val BOARD_GRID_WIDTH = 9
 private const val BOARD_GRID_HEIGHT = 9
@@ -16,7 +19,8 @@ class LiteRtPieceRecognizer(
     private val model: CompiledModel,
     inputNamePieces: String,
     outputNamePieceType: String,
-    outputNamePieceSide: String
+    outputNamePieceSide: String,
+    private val dispatcher: CoroutineDispatcher = Dispatchers.Default
 ): PieceRecognizer, AutoCloseable {
     private val inputShape: List<Int> = model.getInputTensorType(inputNamePieces).layout?.dimensions
     ?: error("Model input '$inputNamePieces' has no shape information")
@@ -56,11 +60,11 @@ class LiteRtPieceRecognizer(
     @Volatile
     private var isClosed = false
 
-    override fun recognizeBoard(boardImage: RawRgbImage): List<List<Piece?>> {
+    override suspend fun recognizeBoard(boardImage: RawRgbImage): List<List<Piece?>> = withContext(dispatcher) {
         val prepared = boardPreprocessor.prepareInput(boardImage)
         val [pieceTypeOutput, pieceDirectionOutput] = sortOutput(runInference(prepared))
 
-        return outputProcessor.processPiecesFromOutputs(pieceTypeOutput, pieceDirectionOutput)
+        outputProcessor.processPiecesFromOutputs(pieceTypeOutput, pieceDirectionOutput)
     }
 
 

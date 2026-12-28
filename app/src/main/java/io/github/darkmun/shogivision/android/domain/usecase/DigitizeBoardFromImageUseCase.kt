@@ -12,7 +12,7 @@ class DigitizeBoardFromImageUseCase(
     private val boardScanner: BoardScanner,
     private val boardReader: BoardReader
 ) {
-    operator fun invoke(image: RawRgbImage): Result<Board, AppFailure> {
+    suspend operator fun invoke(image: RawRgbImage): Result<Board, AppFailure> {
         return boardScanner.scan(image).flatMap { pureBoardImage ->
             boardReader.read(pureBoardImage)
         }

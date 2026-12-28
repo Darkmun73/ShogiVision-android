@@ -13,6 +13,8 @@ import io.github.darkmun.shogivision.android.data.toRawRgbImage
 import io.github.darkmun.shogivision.android.domain.model.Direction
 import io.github.darkmun.shogivision.android.domain.model.Piece
 import io.github.darkmun.shogivision.android.domain.model.PieceType
+import kotlinx.coroutines.test.StandardTestDispatcher
+import kotlinx.coroutines.test.runTest
 import org.junit.After
 import org.junit.Assert
 import org.junit.Before
@@ -30,17 +32,23 @@ class LiteRtPieceRecognizerTest: OpenCvTest() {
     fun setUp() {
         val assetManager = ApplicationProvider.getApplicationContext<Context>().assets
         compiledModel = CompiledModel.create(assetManager, FileNames.PIECE_RECOGNIZER_MODEL, CompiledModel.Options(Accelerator.CPU))
-        pieceRecognizer = LiteRtPieceRecognizer(compiledModel, "input", "output_0", "output_1")
     }
 
     @After
     fun tearDown() {
+        if (::pieceRecognizer.isInitialized) pieceRecognizer.close()
         compiledModel.close()
-        pieceRecognizer.close()
     }
 
     @Test
-    fun recognizeBoard_boardWarpedOnImage_returnsExpectedPieces() {
+    fun recognizeBoard_boardWarpedOnImage_returnsExpectedPieces() = runTest {
+        pieceRecognizer = LiteRtPieceRecognizer(
+            compiledModel,
+            "input",
+            "output_0",
+            "output_1",
+            StandardTestDispatcher(testScheduler)
+        )
         val boardImage = testAssetManager
             .readBytes(FileNames.SHOGIBOARD_WARPED_PERSPECTIVE)
             .toRawRgbImage()

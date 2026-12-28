@@ -8,6 +8,8 @@ import io.github.darkmun.shogivision.android.data.model.QuadrilateralCorners
 import io.github.darkmun.shogivision.android.data.opencv.OpenCvTest
 import io.github.darkmun.shogivision.android.data.opencv.toMat
 import io.github.darkmun.shogivision.android.data.opencv.use
+import kotlinx.coroutines.test.StandardTestDispatcher
+import kotlinx.coroutines.test.runTest
 import org.junit.Assert
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -21,7 +23,7 @@ class PerspectiveWarperTest: OpenCvTest() {
     private val testAssetManager = InstrumentationRegistry.getInstrumentation().context.assets
 
     @Test
-    fun warpPerspective_cornersWithinImage_SsimMetricMoreThan90Percent() {
+    fun warpPerspective_cornersWithinImage_SsimMetricMoreThan90Percent() = runTest {
         val boardImage = testAssetManager
             .readBytes(FileNames.SHOGIBOARD_FOR_WARP)
             .toRawRgbImage()
@@ -39,7 +41,7 @@ class PerspectiveWarperTest: OpenCvTest() {
             bottomRightCorner = Point2D(1709, 2101),
             bottomLeftCorner = Point2D(141, 2132)
         )
-        val perspectiveWarper = PerspectiveWarper()
+        val perspectiveWarper = PerspectiveWarper(StandardTestDispatcher(testScheduler))
 
         val warpedResult = perspectiveWarper.warpPerspective(corners, boardImage)
 
@@ -54,7 +56,7 @@ class PerspectiveWarperTest: OpenCvTest() {
     }
 
     @Test
-    fun warpPerspective_cornersOnCornersOfImage_SsimMetricMoreThan95Percent() {
+    fun warpPerspective_cornersOnCornersOfImage_SsimMetricMoreThan95Percent() = runTest {
         val boardImage = testAssetManager
             .readBytes(FileNames.SHOGIBOARD_WARPED_PERSPECTIVE)
             .toRawRgbImage()
@@ -72,7 +74,7 @@ class PerspectiveWarperTest: OpenCvTest() {
             bottomRightCorner = Point2D(boardImage.width - 1, boardImage.height - 1),
             bottomLeftCorner = Point2D(0, boardImage.height - 1)
         )
-        val perspectiveWarper = PerspectiveWarper()
+        val perspectiveWarper = PerspectiveWarper(StandardTestDispatcher(testScheduler))
 
         val warpedResult = perspectiveWarper.warpPerspective(corners, boardImage)
 

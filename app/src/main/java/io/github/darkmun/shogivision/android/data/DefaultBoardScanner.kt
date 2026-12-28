@@ -8,11 +8,10 @@ import io.github.darkmun.shogivision.android.domain.model.RawRgbImage
 import org.opencv.core.CvException
 
 class DefaultBoardScanner(
-    private val cornerDetector: BoardCornerDetector
+    private val cornerDetector: BoardCornerDetector,
+    private val perspectiveWarper: PerspectiveWarper = PerspectiveWarper()
 ) : BoardScanner {
-    private val perspectiveWarper = PerspectiveWarper()
-
-    override fun scan(image: RawRgbImage): Result<RawRgbImage, ScanFailure> {
+    override suspend fun scan(image: RawRgbImage): Result<RawRgbImage, ScanFailure> {
         try {
             val corners = cornerDetector.getCorners(image)
                 ?: return Result.Failure(ScanFailure.BoardNotFound)

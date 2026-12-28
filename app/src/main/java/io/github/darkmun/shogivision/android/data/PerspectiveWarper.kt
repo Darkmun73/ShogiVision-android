@@ -5,6 +5,9 @@ import io.github.darkmun.shogivision.android.data.opencv.toMat
 import io.github.darkmun.shogivision.android.data.opencv.toRawRgbImage
 import io.github.darkmun.shogivision.android.data.opencv.use
 import io.github.darkmun.shogivision.android.domain.model.RawRgbImage
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import org.opencv.core.Mat
 import org.opencv.core.MatOfPoint2f
 import org.opencv.core.Point
@@ -13,8 +16,10 @@ import org.opencv.imgproc.Imgproc
 import kotlin.math.hypot
 import kotlin.math.max
 
-class PerspectiveWarper {
-    fun warpPerspective(corners: QuadrilateralCorners, image: RawRgbImage): RawRgbImage {
+class PerspectiveWarper(
+    private val dispatcher: CoroutineDispatcher = Dispatchers.Default
+) {
+    suspend fun warpPerspective(corners: QuadrilateralCorners, image: RawRgbImage): RawRgbImage = withContext(dispatcher) {
         val tl = corners.topLeftCorner
         val tr = corners.topRightCorner
         val br = corners.bottomRightCorner
@@ -50,7 +55,7 @@ class PerspectiveWarper {
             dstPoints.release()
         }
 
-        return perspectiveMatrix.use {
+        perspectiveMatrix.use {
             image.toMat().use { imageMat ->
                 Mat().apply {
                     Imgproc.warpPerspective(

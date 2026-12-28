@@ -11,7 +11,7 @@ import org.opencv.core.CvException
 class DefaultBoardReader(
     private val pieceRecognizer: PieceRecognizer
 ): BoardReader {
-    override fun read(pureBoardImage: RawRgbImage): Result<Board, ReadFailure> {
+    override suspend fun read(pureBoardImage: RawRgbImage): Result<Board, ReadFailure> {
         return try {
             val pieces = pieceRecognizer.recognizeBoard(pureBoardImage)
             val board = Board(pieces)

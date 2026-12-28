@@ -13,6 +13,8 @@ import io.github.darkmun.shogivision.android.data.opencv.OpenCvTest
 import io.github.darkmun.shogivision.android.data.opencv.toMat
 import io.github.darkmun.shogivision.android.data.opencv.use
 import io.github.darkmun.shogivision.android.domain.Result
+import kotlinx.coroutines.test.StandardTestDispatcher
+import kotlinx.coroutines.test.runTest
 import org.junit.After
 import org.junit.Assert
 import org.junit.Before
@@ -27,7 +29,6 @@ class DefaultBoardScannerIntegrationTest: OpenCvTest() {
     private val testAssetManager = InstrumentationRegistry.getInstrumentation().context.assets
     private lateinit var compiledModel: CompiledModel
     private lateinit var segmenter: YoloV8LiteRtSingleSeg
-    private lateinit var cornerDetector: YoloCornerDetector
     private lateinit var defaultBoardScanner: DefaultBoardScanner
 
     @Before
@@ -35,8 +36,6 @@ class DefaultBoardScannerIntegrationTest: OpenCvTest() {
         val assetManager = ApplicationProvider.getApplicationContext<Context>().assets
         compiledModel = CompiledModel.create(assetManager, FileNames.BOARD_SEGMENTER_MODEL, CompiledModel.Options(Accelerator.CPU))
         segmenter = YoloV8LiteRtSingleSeg(compiledModel)
-        cornerDetector = YoloCornerDetector(segmenter)
-        defaultBoardScanner = DefaultBoardScanner(cornerDetector)
     }
 
     @After
@@ -46,7 +45,12 @@ class DefaultBoardScannerIntegrationTest: OpenCvTest() {
     }
 
     @Test
-    fun scan_cornersFound_returnsWarpedImage() {
+    fun scan_cornersFound_returnsWarpedImage() = runTest {
+        val cornerDetector = YoloCornerDetector(segmenter, StandardTestDispatcher(testScheduler))
+        defaultBoardScanner = DefaultBoardScanner(
+            cornerDetector,
+            PerspectiveWarper(StandardTestDispatcher(testScheduler))
+        )
         val boardImage = testAssetManager
             .readBytes(FileNames.SHOGIBOARD_FOR_WARP)
             .toRawRgbImage()
