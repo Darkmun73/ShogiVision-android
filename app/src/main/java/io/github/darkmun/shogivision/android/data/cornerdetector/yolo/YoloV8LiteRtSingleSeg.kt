@@ -48,7 +48,9 @@ class YoloV8LiteRtSingleSeg(
     private val detectionProcessor = YoloDetectionProcessor(candidateCount, classCount, maskCount)
     private val maskDecoder = YoloMaskDecoder(maskCount, maskWidth, maskHeight)
 
-    @Synchronized
+    @Volatile
+    private var isClosed = false
+
     fun segment(image: Mat): Mat? {
         val input = imagePreprocessor.prepareInput(image)
         val [boxOutput, prototypeOutput] = runInference(input)
@@ -68,13 +70,18 @@ class YoloV8LiteRtSingleSeg(
         )
     }
 
+    @Synchronized
     private fun runInference(input: FloatArray): Pair<FloatArray, FloatArray> {
         inputs[0].writeFloat(input)
         model.run(inputs, outputs)
         return outputs[0].readFloat() to outputs[1].readFloat()
     }
 
+    @Synchronized
     override fun close() {
+        if (isClosed) return
+        isClosed = true
+
         inputs.forEach(TensorBuffer::close)
         outputs.forEach(TensorBuffer::close)
     }

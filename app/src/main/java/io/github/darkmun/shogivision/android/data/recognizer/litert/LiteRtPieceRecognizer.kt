@@ -53,6 +53,9 @@ class LiteRtPieceRecognizer(
         PIECE_DIRECTIONS
     )
 
+    @Volatile
+    private var isClosed = false
+
     override fun recognizeBoard(boardImage: RawRgbImage): List<List<Piece?>> {
         val prepared = boardPreprocessor.prepareInput(boardImage)
         val [pieceTypeOutput, pieceDirectionOutput] = sortOutput(runInference(prepared))
@@ -61,6 +64,7 @@ class LiteRtPieceRecognizer(
     }
 
 
+    @Synchronized
     private fun runInference(input: FloatArray): Pair<FloatArray, FloatArray> {
         inputs[0].writeFloat(input)
         model.run(inputs, outputs)
@@ -74,7 +78,11 @@ class LiteRtPieceRecognizer(
             outputPair.second to outputPair.first
         }
 
+    @Synchronized
     override fun close() {
+        if (isClosed) return
+        isClosed = true
+
         inputs.forEach(TensorBuffer::close)
         outputs.forEach(TensorBuffer::close)
     }

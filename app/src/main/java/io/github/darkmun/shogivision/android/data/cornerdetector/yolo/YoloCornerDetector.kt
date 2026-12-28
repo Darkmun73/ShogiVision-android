@@ -15,7 +15,6 @@ class YoloCornerDetector(
 ) : BoardCornerDetector {
     private val counterProcessor = ContourProcessor()
 
-    @Synchronized
     override fun getCorners(image: RawRgbImage): QuadrilateralCorners? {
         val corners = image.toMat().use { imageMat ->
             val mask = yoloSingleSegmenter.segment(imageMat)
