@@ -62,7 +62,7 @@ class LiteRtPieceRecognizer(
 
     override suspend fun recognizeBoard(boardImage: RawRgbImage): List<List<Piece?>> = withContext(dispatcher) {
         val prepared = boardPreprocessor.prepareInput(boardImage)
-        val [pieceTypeOutput, pieceDirectionOutput] = sortOutput(runInference(prepared))
+        val (pieceTypeOutput, pieceDirectionOutput) = sortOutput(runInference(prepared))
 
         outputProcessor.processPiecesFromOutputs(pieceTypeOutput, pieceDirectionOutput)
     }

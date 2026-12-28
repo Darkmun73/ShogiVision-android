@@ -53,7 +53,7 @@ class YoloV8LiteRtSingleSeg(
 
     fun segment(image: Mat): Mat? {
         val input = imagePreprocessor.prepareInput(image)
-        val [boxOutput, prototypeOutput] = runInference(input)
+        val (boxOutput, prototypeOutput) = runInference(input)
         val candidates = detectionProcessor.processDetections(
             boxOutput,
             confidenceThreshold,

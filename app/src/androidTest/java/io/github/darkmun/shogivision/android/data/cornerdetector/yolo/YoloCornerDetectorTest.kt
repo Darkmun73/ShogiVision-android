@@ -130,7 +130,7 @@ class YoloCornerDetectorTest: OpenCvTest() {
         )
 
         val meanDistance = points1.zip(points2)
-            .map { [p1, p2] ->
+            .map { (p1, p2) ->
                 hypot(
                     (p1.x - p2.x).toDouble(),
                     (p1.y - p2.y).toDouble()
