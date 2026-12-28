@@ -8,7 +8,20 @@ import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.ReadOnlyComposable
+import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+
+@Immutable
+data class BoardColors(
+    val squaresBorder: Color,
+    val pieceBorder: Color,
+    val pieceKanji: Color,
+    val promotedPieceKanji: Color
+)
 
 private val DarkColorScheme = darkColorScheme(
     primary = Purple80,
@@ -32,6 +45,29 @@ private val LightColorScheme = lightColorScheme(
     */
 )
 
+private val LightBoardColors = BoardColors(
+    squaresBorder = Color.Black,
+    pieceBorder = Sandstone82,
+    pieceKanji = Color.Black,
+    promotedPieceKanji = Scarlet60
+)
+
+private val DarkBoardColors = BoardColors(
+    squaresBorder = Color.White,
+    pieceBorder = Sandstone82,
+    pieceKanji = Color.White,
+    promotedPieceKanji = Scarlet80
+)
+
+private val LocalBoardColors = staticCompositionLocalOf {
+    BoardColors(
+        Color.Unspecified,
+        Color.Unspecified,
+        Color.Unspecified,
+        Color.Unspecified
+    )
+}
+
 @Composable
 fun ShogiVisionAndroidTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
@@ -48,10 +84,24 @@ fun ShogiVisionAndroidTheme(
         darkTheme -> DarkColorScheme
         else -> LightColorScheme
     }
+    val boardColors = when {
+        darkTheme -> DarkBoardColors
+        else -> LightBoardColors
+    }
+    CompositionLocalProvider(
+        LocalBoardColors provides boardColors
+    ) {
+        MaterialTheme(
+            colorScheme = colorScheme,
+            typography = Typography,
+            content = content
+        )
+    }
+}
 
-    MaterialTheme(
-        colorScheme = colorScheme,
-        typography = Typography,
-        content = content
-    )
+object ShogiVisionAndroidTheme {
+    val boardColors: BoardColors
+        @Composable
+        @ReadOnlyComposable
+        get() = LocalBoardColors.current
 }
