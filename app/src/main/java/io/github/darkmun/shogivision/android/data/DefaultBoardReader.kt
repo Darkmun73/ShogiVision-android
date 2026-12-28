@@ -7,8 +7,9 @@ import io.github.darkmun.shogivision.android.domain.failure.ReadFailure
 import io.github.darkmun.shogivision.android.domain.model.Board
 import io.github.darkmun.shogivision.android.domain.model.RawRgbImage
 import org.opencv.core.CvException
+import javax.inject.Inject
 
-class DefaultBoardReader(
+class DefaultBoardReader @Inject constructor(
     private val pieceRecognizer: PieceRecognizer
 ): BoardReader {
     override suspend fun read(pureBoardImage: RawRgbImage): Result<Board, ReadFailure> {

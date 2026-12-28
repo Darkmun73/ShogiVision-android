@@ -22,15 +22,15 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewmodel.compose.viewModel
 import coil3.compose.AsyncImage
 import io.github.darkmun.shogivision.android.R
 import io.github.darkmun.shogivision.android.ui.theme.ShogiVisionAndroidTheme
 
 @Composable
 fun BoardScannerScreen(
-    viewModel: BoardScannerViewModel = viewModel()
+    viewModel: BoardScannerViewModel = hiltViewModel()
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     BoardScannerScreen(
@@ -97,7 +97,10 @@ private fun BoardScannerScreen(
 @Composable
 fun BoardScannerScreenPreview() {
     ShogiVisionAndroidTheme {
-        BoardScannerScreen()
+        BoardScannerScreen(
+            uiState = BoardScannerUiState(),
+            onSelectImage = {}
+        )
     }
 }
 

@@ -11,9 +11,10 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.opencv.core.Mat
 import org.opencv.core.Point
+import javax.inject.Inject
 
 /** YOLOv8 segmentation based board corner detector. The model path is a filesystem path. */
-class YoloCornerDetector(
+class YoloCornerDetector @Inject constructor(
     private val yoloSingleSegmenter: YoloV8LiteRtSingleSeg,
     private val dispatcher: CoroutineDispatcher = Dispatchers.Default
 ) : BoardCornerDetector {
