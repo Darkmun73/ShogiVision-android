@@ -60,7 +60,7 @@ private fun BoardScannerScreen(
                 contentDescription = "Selected board image",
                 modifier = Modifier
                     .fillMaxWidth(0.7f)
-                    .aspectRatio(ShogiBoardRatio)
+                    .aspectRatio(ShogiBoardDefaults.BoardAspectRatio)
                     .padding(top = verticalPadding)
                     .border(1.dp, Color.Black)
                     .align(Alignment.TopCenter)
@@ -103,5 +103,3 @@ fun BoardScannerScreenPreview() {
         )
     }
 }
-
-private const val ShogiBoardRatio = 11f/12f
