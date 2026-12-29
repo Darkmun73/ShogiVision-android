@@ -14,5 +14,16 @@ enum class PieceType {
     PROMOTED_SILVER,
     PROMOTED_BISHOP,
     PROMOTED_ROOK,
-    KING
+    KING;
+
+    val isPromoted: Boolean
+        get() = when (this) {
+            PROMOTED_PAWN,
+            PROMOTED_LANCE,
+            PROMOTED_KNIGHT,
+            PROMOTED_SILVER,
+            PROMOTED_BISHOP,
+            PROMOTED_ROOK -> true
+            else -> false
+        }
 }
