@@ -8,23 +8,23 @@ class Board(
     init {
         require(board.isNotEmpty() && board.first().isNotEmpty()) { "Board is empty" }
     }
-    val ranksCount = board.size
-    val filesCount = board.first().size
+    val rowsCount = board.size
+    val columnsCount = board.first().size
 
-    fun getPiece(file: Int, rank: Int): Piece? {
-        requireValidCoordinates(file, rank)
+    fun getPiece(column: Int, row: Int): Piece? {
+        requireValidCoordinates(column, row)
 
-        return board[rank-1][file-1]
+        return board[row-1][column-1]
     }
 
-    fun setPiece(file: Int, rank: Int, piece: Piece) {
-        requireValidCoordinates(file, rank)
+    fun setPiece(column: Int, row: Int, piece: Piece) {
+        requireValidCoordinates(column, row)
 
-        board[rank-1][file-1] = piece
+        board[row-1][column-1] = piece
     }
 
-    private fun requireValidCoordinates(file: Int, rank: Int) {
-        require(file in 1..filesCount) { "File ($file) out of board bounds" }
-        require(rank in 1..ranksCount) { "Rank ($rank) out of board bounds" }
+    private fun requireValidCoordinates(column: Int, row: Int) {
+        require(column in 1..columnsCount) { "Column ($column) out of board bounds" }
+        require(row in 1..rowsCount) { "Row ($row) out of board bounds" }
     }
 }

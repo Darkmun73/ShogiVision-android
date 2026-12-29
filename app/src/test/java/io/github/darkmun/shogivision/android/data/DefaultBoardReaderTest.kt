@@ -28,8 +28,8 @@ class DefaultBoardReaderTest {
 
         assertTrue(result is Result.Success)
         val board = (result as Result.Success).data
-        assertEquals(1, board.ranksCount)
-        assertEquals(1, board.filesCount)
+        assertEquals(1, board.rowsCount)
+        assertEquals(1, board.columnsCount)
         coVerify { recognizer.recognizeBoard(image) }
     }
 

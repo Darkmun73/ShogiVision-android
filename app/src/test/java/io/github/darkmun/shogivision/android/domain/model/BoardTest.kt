@@ -27,8 +27,8 @@ class BoardTest {
             )
         )
 
-        Assert.assertEquals(2, board.ranksCount)
-        Assert.assertEquals(3, board.filesCount)
+        Assert.assertEquals(2, board.rowsCount)
+        Assert.assertEquals(3, board.columnsCount)
     }
 
     @Test
@@ -95,9 +95,9 @@ class BoardTest {
         val lastCornerPiece = Piece(PieceType.KNIGHT, Direction.DOWN)
 
         board.setPiece(1, 1, firstCornerPiece)
-        board.setPiece(board.filesCount, board.ranksCount, lastCornerPiece)
+        board.setPiece(board.columnsCount, board.rowsCount, lastCornerPiece)
         val gottenFirstCornerPiece = board.getPiece(1, 1)
-        val gottenLastCornerPiece = board.getPiece(board.filesCount, board.ranksCount)
+        val gottenLastCornerPiece = board.getPiece(board.columnsCount, board.rowsCount)
 
         Assert.assertEquals(firstCornerPiece, gottenFirstCornerPiece)
         Assert.assertEquals(lastCornerPiece, gottenLastCornerPiece)
