@@ -1,4 +1,4 @@
-package io.github.darkmun.shogivision.android.ui.scanner
+package io.github.darkmun.shogivision.android.ui.vision
 
 import android.net.Uri
 import androidx.lifecycle.ViewModel
@@ -10,9 +10,9 @@ import kotlinx.coroutines.flow.update
 import javax.inject.Inject
 
 @HiltViewModel
-class BoardScannerViewModel @Inject constructor(): ViewModel() {
-    private val _uiState = MutableStateFlow(BoardScannerUiState())
-    val uiState: StateFlow<BoardScannerUiState> = _uiState.asStateFlow()
+class ShogiVisionViewModel @Inject constructor(): ViewModel() {
+    private val _uiState = MutableStateFlow(ShogiVisionUiState())
+    val uiState: StateFlow<ShogiVisionUiState> = _uiState.asStateFlow()
 
     fun onSelectImage(image: Uri) {
         _uiState.update { currentState ->

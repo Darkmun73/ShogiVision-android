@@ -1,4 +1,4 @@
-package io.github.darkmun.shogivision.android.ui.scanner
+package io.github.darkmun.shogivision.android.ui.vision
 
 import android.content.res.Configuration
 import android.net.Uri
@@ -29,19 +29,19 @@ import io.github.darkmun.shogivision.android.R
 import io.github.darkmun.shogivision.android.ui.theme.ShogiVisionAndroidTheme
 
 @Composable
-fun BoardScannerScreen(
-    viewModel: BoardScannerViewModel = hiltViewModel()
+fun ShogiVisionScreen(
+    viewModel: ShogiVisionViewModel = hiltViewModel()
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
-    BoardScannerScreen(
+    ShogiVisionScreen(
         uiState = uiState,
         onSelectImage = viewModel::onSelectImage
     )
 }
 
 @Composable
-private fun BoardScannerScreen(
-    uiState: BoardScannerUiState,
+private fun ShogiVisionScreen(
+    uiState: ShogiVisionUiState,
     onSelectImage: (Uri) -> Unit
 ) {
     Scaffold() { innerPadding ->
@@ -95,10 +95,10 @@ private fun BoardScannerScreen(
     uiMode = Configuration.UI_MODE_NIGHT_YES,
 )
 @Composable
-fun BoardScannerScreenPreview() {
+fun ShogiVisionScreenPreview() {
     ShogiVisionAndroidTheme {
-        BoardScannerScreen(
-            uiState = BoardScannerUiState(),
+        ShogiVisionScreen(
+            uiState = ShogiVisionUiState(),
             onSelectImage = {}
         )
     }

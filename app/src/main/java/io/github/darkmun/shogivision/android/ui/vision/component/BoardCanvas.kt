@@ -1,4 +1,4 @@
-package io.github.darkmun.shogivision.android.ui.scanner.component
+package io.github.darkmun.shogivision.android.ui.vision.component
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.aspectRatio
@@ -26,7 +26,7 @@ import io.github.darkmun.shogivision.android.domain.model.Board
 import io.github.darkmun.shogivision.android.domain.model.Direction
 import io.github.darkmun.shogivision.android.domain.model.Piece
 import io.github.darkmun.shogivision.android.domain.model.PieceType
-import io.github.darkmun.shogivision.android.ui.scanner.ShogiBoardDefaults
+import io.github.darkmun.shogivision.android.ui.vision.ShogiBoardDefaults
 import io.github.darkmun.shogivision.android.ui.theme.BoardColors
 import io.github.darkmun.shogivision.android.ui.theme.ShogiVisionAndroidTheme
 
