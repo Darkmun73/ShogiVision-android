@@ -17,8 +17,9 @@ import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.FileNotFoundException
+import javax.inject.Inject
 
-class AndroidUriImageLoader(
+class AndroidUriImageLoader @Inject constructor(
     private val contentResolver: ContentResolver,
     private val dispatcher: CoroutineDispatcher = Dispatchers.Default
 ): ImageLoader {
