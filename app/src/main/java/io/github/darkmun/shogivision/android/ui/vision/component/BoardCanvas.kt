@@ -31,7 +31,7 @@ import io.github.darkmun.shogivision.android.ui.theme.BoardColors
 import io.github.darkmun.shogivision.android.ui.theme.ShogiVisionAndroidTheme
 
 @Composable
-private fun BoardCanvas(board: Board, modifier: Modifier = Modifier) {
+fun BoardCanvas(board: Board, modifier: Modifier = Modifier) {
     val boardColors = ShogiVisionAndroidTheme.boardColors
     val textMeasurer = rememberTextMeasurer()
     Canvas(
@@ -180,7 +180,7 @@ private fun PieceType.toKanji(): String {
     showBackground = true
 )
 @Composable
-fun BoardCanvasPreview() {
+private fun BoardCanvasPreview() {
     ShogiVisionAndroidTheme {
         BoardCanvas(
             board = BoardExample,
