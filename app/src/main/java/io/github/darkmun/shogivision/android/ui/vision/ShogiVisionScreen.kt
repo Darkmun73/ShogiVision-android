@@ -6,7 +6,9 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia
 import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -27,6 +29,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.AsyncImage
 import io.github.darkmun.shogivision.android.R
 import io.github.darkmun.shogivision.android.ui.theme.ShogiVisionAndroidTheme
+import io.github.darkmun.shogivision.android.ui.vision.component.BoardCanvas
 
 @Composable
 fun ShogiVisionScreen(
@@ -55,16 +58,30 @@ private fun ShogiVisionScreen(
                     uri?.let { onSelectImage(it) }
                 }
             val verticalPadding = 10.dp
-            AsyncImage(
-                model = uiState.selectedImage,
-                contentDescription = "Selected board image",
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(verticalPadding),
                 modifier = Modifier
-                    .fillMaxWidth(0.7f)
-                    .aspectRatio(ShogiBoardDefaults.BoardAspectRatio)
-                    .padding(top = verticalPadding)
-                    .border(1.dp, Color.Black)
-                    .align(Alignment.TopCenter)
-            )
+                    .fillMaxWidth()
+                    .padding(vertical = verticalPadding)
+                    .align(alignment = Alignment.TopCenter)
+            ) {
+                uiState.board?.let {
+                    BoardCanvas(
+                        board = it,
+                        modifier = Modifier
+                            .fillMaxWidth(0.9f)
+                    )
+                }
+                AsyncImage(
+                    model = uiState.selectedImage,
+                    contentDescription = "Selected board image",
+                    modifier = Modifier
+                        .fillMaxWidth(0.7f)
+                        .aspectRatio(ShogiBoardDefaults.BoardAspectRatio)
+                        .border(1.dp, Color.Black)
+                )
+            }
             Button(
                 onClick = {
                     pickMedia.launch(
@@ -98,7 +115,9 @@ private fun ShogiVisionScreen(
 fun ShogiVisionScreenPreview() {
     ShogiVisionAndroidTheme {
         ShogiVisionScreen(
-            uiState = ShogiVisionUiState(),
+            uiState = ShogiVisionUiState(
+                board = BoardExample
+            ),
             onSelectImage = {}
         )
     }
