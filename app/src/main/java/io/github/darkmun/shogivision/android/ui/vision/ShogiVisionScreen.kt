@@ -6,18 +6,22 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia
 import androidx.compose.foundation.border
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.material3.Button
+import androidx.compose.material3.PrimaryTabRow
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -28,8 +32,15 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.AsyncImage
 import io.github.darkmun.shogivision.android.R
+import io.github.darkmun.shogivision.android.domain.model.Board
 import io.github.darkmun.shogivision.android.ui.theme.ShogiVisionAndroidTheme
 import io.github.darkmun.shogivision.android.ui.vision.component.BoardCanvas
+import kotlinx.coroutines.launch
+
+private enum class ScanPipelineTab(val stringId: Int) {
+    SCAN(R.string.scan_tab),
+    SCANNED_BOARD(R.string.scanned_board_tab)
+}
 
 @Composable
 fun ShogiVisionScreen(
@@ -48,54 +59,112 @@ private fun ShogiVisionScreen(
     onSelectImage: (Uri) -> Unit
 ) {
     Scaffold() { innerPadding ->
-        Box(
+        val tabs = listOf(
+            stringResource(R.string.scan_tab),
+            stringResource(R.string.scanned_board_tab)
+        )
+        val pagerState = rememberPagerState(pageCount = tabs::size, initialPage = 0)
+        val scope = rememberCoroutineScope()
+
+        Column(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding)
         ) {
-            val pickMedia =
-                rememberLauncherForActivityResult(PickVisualMedia()) { uri ->
-                    uri?.let { onSelectImage(it) }
+            PrimaryTabRow(
+                selectedTabIndex = pagerState.currentPage
+            ) {
+                ScanPipelineTab.entries.forEachIndexed { index, tab ->
+                    Tab(
+                        selected = pagerState.currentPage == index,
+                        onClick = {
+                            scope.launch {
+                                pagerState.animateScrollToPage(index)
+                            }
+                        },
+                        text = {
+                            Text(
+                                text = stringResource(tab.stringId)
+                            )
+                        }
+                    )
                 }
-            val verticalPadding = 10.dp
-            Column(
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(verticalPadding),
+            }
+            HorizontalPager(
+                state = pagerState,
                 modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(vertical = verticalPadding)
+                    .fillMaxSize()
+                    .padding(vertical = 20.dp)
+            ) { page ->
+                when (ScanPipelineTab.entries[page]) {
+                    ScanPipelineTab.SCAN -> ScanPage(
+                        selectedImage = uiState.selectedImage,
+                        onSelectImage = onSelectImage
+                    )
+                    ScanPipelineTab.SCANNED_BOARD -> ScannedBoardPage(
+                        board = uiState.board
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun ScanPage(
+    selectedImage: Uri?,
+    onSelectImage: (Uri) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Box(
+        modifier = modifier
+            .fillMaxSize()
+    ) {
+        val pickMedia =
+            rememberLauncherForActivityResult(PickVisualMedia()) { uri ->
+                uri?.let { onSelectImage(it) }
+            }
+        AsyncImage(
+            model = selectedImage,
+            contentDescription = "Selected board image",
+            modifier = Modifier
+                .fillMaxWidth(0.7f)
+                .aspectRatio(ShogiBoardDefaults.BoardAspectRatio)
+                .border(1.dp, Color.Black)
+                .align(alignment = Alignment.TopCenter)
+        )
+        Button(
+            onClick = {
+                pickMedia.launch(
+                    PickVisualMediaRequest(PickVisualMedia.ImageOnly)
+                )
+            },
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+        ) {
+            Text(
+                text = stringResource(R.string.select_image_button),
+            )
+        }
+    }
+}
+
+@Composable
+private fun ScannedBoardPage(
+    board: Board?,
+    modifier: Modifier = Modifier
+) {
+    Box(
+        modifier = modifier
+            .fillMaxSize()
+    ) {
+        board?.let {
+            BoardCanvas(
+                board = it,
+                modifier = Modifier
+                    .fillMaxWidth(0.85f)
                     .align(alignment = Alignment.TopCenter)
-            ) {
-                uiState.board?.let {
-                    BoardCanvas(
-                        board = it,
-                        modifier = Modifier
-                            .fillMaxWidth(0.9f)
-                    )
-                }
-                AsyncImage(
-                    model = uiState.selectedImage,
-                    contentDescription = "Selected board image",
-                    modifier = Modifier
-                        .fillMaxWidth(0.7f)
-                        .aspectRatio(ShogiBoardDefaults.BoardAspectRatio)
-                        .border(1.dp, Color.Black)
-                )
-            }
-            Button(
-                onClick = {
-                    pickMedia.launch(
-                        PickVisualMediaRequest(PickVisualMedia.ImageOnly)
-                    )
-                },
-                modifier = Modifier
-                    .align(Alignment.BottomCenter)
-                    .padding(bottom = verticalPadding)
-            ) {
-                Text(
-                    text = stringResource(R.string.select_image_button),
-                )
-            }
+            )
         }
     }
 }
