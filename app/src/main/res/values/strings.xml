@@ -4,4 +4,9 @@
 
     <string name="scan_tab">Scan</string>
     <string name="scanned_board_tab">Scanned board</string>
+
+    <string name="scan_page_placeholder_title">No image selected</string>
+    <string name="scan_page_placeholder_subtitle">Tap the button below to upload a board photo for scanning</string>
+    <string name="scanned_board_placeholder_title">No scanned board yet</string>
+    <string name="scanned_board_placeholder_subtitle">Go to the Scan tab and select a board photo to see the result here</string>
 </resources>

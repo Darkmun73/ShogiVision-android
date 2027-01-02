@@ -6,12 +6,14 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia
 import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.material3.Button
@@ -27,9 +29,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.core.net.toUri
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.AsyncImage
@@ -118,23 +123,35 @@ private fun ScanPage(
     onSelectImage: (Uri) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    Box(
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally,
         modifier = modifier
             .fillMaxSize()
     ) {
+        if (selectedImage != null) {
+            AsyncImage(
+                model = selectedImage,
+                contentDescription = "Selected board image",
+                modifier = Modifier
+                    .weight(1f)
+                    .wrapContentHeight(Alignment.Top)
+                    .fillMaxWidth(0.9f)
+                    .aspectRatio(ShogiBoardDefaults.BoardAspectRatio)
+                    .border(1.dp, Color.Black)
+            )
+        } else {
+            PagePlaceholder(
+                title = stringResource(R.string.scan_page_placeholder_title),
+                subtitle = stringResource(R.string.scan_page_placeholder_subtitle),
+                modifier = Modifier
+                    .weight(1f)
+            )
+        }
+
         val pickMedia =
             rememberLauncherForActivityResult(PickVisualMedia()) { uri ->
                 uri?.let { onSelectImage(it) }
             }
-        AsyncImage(
-            model = selectedImage,
-            contentDescription = "Selected board image",
-            modifier = Modifier
-                .fillMaxWidth(0.9f)
-                .aspectRatio(ShogiBoardDefaults.BoardAspectRatio)
-                .border(1.dp, Color.Black)
-                .align(alignment = Alignment.TopCenter)
-        )
         Button(
             onClick = {
                 pickMedia.launch(
@@ -144,7 +161,6 @@ private fun ScanPage(
             shape = MaterialTheme.shapes.medium,
             modifier = Modifier
                 .fillMaxWidth()
-                .align(Alignment.BottomCenter)
         ) {
             Text(
                 text = stringResource(R.string.select_image_button),
@@ -163,14 +179,46 @@ private fun ScannedBoardPage(
         modifier = modifier
             .fillMaxSize()
     ) {
-        board?.let {
+        if (board != null) {
             BoardCanvas(
-                board = it,
+                board = board,
                 modifier = Modifier
                     .fillMaxWidth(0.9f)
                     .align(alignment = Alignment.TopCenter)
             )
+        } else {
+            PagePlaceholder(
+                title = stringResource(R.string.scanned_board_placeholder_title),
+                subtitle = stringResource(R.string.scanned_board_placeholder_subtitle),
+                modifier = Modifier
+                    .align(alignment = Alignment.Center)
+            )
         }
+    }
+}
+
+@Composable
+private fun PagePlaceholder(
+    title: String,
+    subtitle: String,
+    modifier: Modifier = Modifier
+) {
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center,
+        modifier = modifier
+    ) {
+        Text(
+            text = title,
+            textAlign = TextAlign.Center,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            fontWeight = FontWeight.Bold
+        )
+        Text(
+            text = subtitle,
+            textAlign = TextAlign.Center,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
     }
 }
 
