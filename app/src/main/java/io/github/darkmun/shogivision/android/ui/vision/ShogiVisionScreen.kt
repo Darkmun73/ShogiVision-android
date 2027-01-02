@@ -175,22 +175,44 @@ private fun ScannedBoardPage(
 }
 
 @Preview(
-    name = "Light Mode",
+    name = "No scanned - Light Mode",
     showSystemUi = true,
     showBackground = true
 )
 @Preview(
-    name = "Dark Mode",
+    name = "No scanned - Dark Mode",
     showSystemUi = true,
     showBackground = true,
     uiMode = Configuration.UI_MODE_NIGHT_YES,
 )
 @Composable
-fun ShogiVisionScreenPreview() {
+fun ShogiVisionScreenNoScannedPreview() {
+    ShogiVisionAndroidTheme {
+        ShogiVisionScreen(
+            uiState = ShogiVisionUiState(),
+            onSelectImage = {}
+        )
+    }
+}
+
+@Preview(
+    name = "Scanned - Light Mode",
+    showSystemUi = true,
+    showBackground = true
+)
+@Preview(
+    name = "Scanned - Dark Mode",
+    showSystemUi = true,
+    showBackground = true,
+    uiMode = Configuration.UI_MODE_NIGHT_YES,
+)
+@Composable
+fun ShogiVisionScreenScannedPreview() {
     ShogiVisionAndroidTheme {
         ShogiVisionScreen(
             uiState = ShogiVisionUiState(
-                board = BoardExample
+                board = BoardExample,
+                selectedImage = "".toUri()
             ),
             onSelectImage = {}
         )
