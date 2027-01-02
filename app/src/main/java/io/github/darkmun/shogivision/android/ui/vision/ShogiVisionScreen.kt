@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.material3.Button
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.PrimaryTabRow
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Tab
@@ -26,6 +27,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -139,11 +141,14 @@ private fun ScanPage(
                     PickVisualMediaRequest(PickVisualMedia.ImageOnly)
                 )
             },
+            shape = MaterialTheme.shapes.medium,
             modifier = Modifier
+                .fillMaxWidth()
                 .align(Alignment.BottomCenter)
         ) {
             Text(
                 text = stringResource(R.string.select_image_button),
+                overflow = TextOverflow.Ellipsis
             )
         }
     }
