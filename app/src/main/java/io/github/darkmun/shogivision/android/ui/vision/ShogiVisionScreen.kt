@@ -94,7 +94,7 @@ private fun ShogiVisionScreen(
                 state = pagerState,
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(vertical = 20.dp)
+                    .padding(vertical = 20.dp, horizontal = 25.dp)
             ) { page ->
                 when (ScanPipelineTab.entries[page]) {
                     ScanPipelineTab.SCAN -> ScanPage(
