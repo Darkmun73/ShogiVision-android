@@ -128,7 +128,7 @@ private fun ScanPage(
             model = selectedImage,
             contentDescription = "Selected board image",
             modifier = Modifier
-                .fillMaxWidth(0.7f)
+                .fillMaxWidth(0.9f)
                 .aspectRatio(ShogiBoardDefaults.BoardAspectRatio)
                 .border(1.dp, Color.Black)
                 .align(alignment = Alignment.TopCenter)
@@ -162,7 +162,7 @@ private fun ScannedBoardPage(
             BoardCanvas(
                 board = it,
                 modifier = Modifier
-                    .fillMaxWidth(0.85f)
+                    .fillMaxWidth(0.9f)
                     .align(alignment = Alignment.TopCenter)
             )
         }
